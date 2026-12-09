@@ -29,10 +29,11 @@ type Project = {
 export type Dict = {
   nav: { about: string; journey: string; projects: string; skills: string; contact: string; menu: string; close: string; skip: string };
   langLabel: string;
+  intro: { label: string; hint: string; enter: string; skip: string };
   hero: {
     eyebrow: string;
     name: string[];
-    nameJa: string;
+    nameJa: string[];
     lead: string;
     primary: string;
     secondary: string;
@@ -92,15 +93,16 @@ export type Dict = {
 const en: Dict = {
   nav: { about: "About", journey: "Journey", projects: "Projects", skills: "Skills", contact: "Contact", menu: "Open menu", close: "Close menu", skip: "Skip to content" },
   langLabel: "Language",
+  intro: { label: "Intro", hint: "Press Enter ↵ to begin", enter: "Enter", skip: "Skip intro" },
   hero: {
     eyebrow: "Software Engineering student · SIT, Singapore",
     name: ["Morikage", "Shinji"],
-    nameJa: "森蔭",
+    nameJa: ["森蔭", "新二"],
     lead: "I'm Shin. I build things that run on everything from a 48 MHz handheld to a Flask server with an AI in the loop, and I test them like a former QA engineer.",
     primary: "See my projects",
     secondary: "GitHub",
     terminal: {
-      title: "shin@morikage — zsh",
+      title: "shinji@morikage — zsh",
       comment: "# best viewed with curiosity",
       install: "Need to install the following packages:",
       proceed: "Ok to proceed? (y)",
@@ -115,9 +117,9 @@ const en: Dict = {
     scroll: "Scroll",
   },
   about: {
-    eyebrow: "01 — About",
-    title: "Hi, I'm Shin.",
-    titleMute: "Software Engineering student at SIT.",
+    eyebrow: "about",
+    title: "Hi, I'm Shin",
+    titleMute: "Software Engineering student at SIT",
     body: [
       "I studied IT at Republic Polytechnic, wrote test automation for OCBC's apps, then served my National Service as a medic. Now I'm back in code at the Singapore Institute of Technology.",
       "I like the full stack of a problem: the firmware, the server, the screen someone actually touches, and the tests that prove it works.",
@@ -136,9 +138,9 @@ const en: Dict = {
     photoAlt: "Shin holding a camera on a rooftop above Tokyo",
   },
   journey: {
-    eyebrow: "02 — Experience & Education",
-    title: "The path so far.",
-    titleMute: "Code, banking QA, a medic's kit, and back to code.",
+    eyebrow: "journey",
+    title: "The path so far",
+    titleMute: "Code, banking QA, a medic's kit, and back to code",
     work: "Work",
     edu: "Education",
     entries: [
@@ -203,9 +205,9 @@ const en: Dict = {
     ],
   },
   projects: {
-    eyebrow: "03 — Projects",
-    title: "Two builds from SIT.",
-    titleMute: "One fits in your palm, one triages a bank's helpdesk.",
+    eyebrow: "projects",
+    title: "Two builds from SIT",
+    titleMute: "One fits in your palm, one triages a bank's helpdesk",
     repo: "View the code",
     watch: "Play the demo",
     items: [
@@ -213,7 +215,7 @@ const en: Dict = {
         id: "tinyboy",
         code: "ICT1011",
         name: "TinyBoy Arena",
-        tagline: "A pocket multiplayer FPS on a 96×64 screen.",
+        tagline: "A pocket multiplayer FPS on a 96×64 screen",
         body: "A raycast 3D maze shooter running on a TinyScreen+ with a 48 MHz chip and about 32 KB of RAM. Two handhelds duel over Bluetooth Low Energy while a laptop records the match, phones referee it live and a Telegram bot posts the results.",
         points: ["Raycaster at ~30–40 FPS", "1v1 over BLE, 10 packets a second", "Live dashboard and referee on any phone", "3D-printed arcade cabinet"],
         stack: ["C++", "Arduino", "Python", "WebSocket", "BLE"],
@@ -224,7 +226,7 @@ const en: Dict = {
         id: "htprs",
         code: "INF1103",
         name: "HTPRS",
-        tagline: "A helpdesk that sorts its own tickets.",
+        tagline: "A helpdesk that sorts its own tickets",
         body: "A ticket prioritisation and routing system for a bank's IT helpdesk. It screens for prompt injection, redacts NRIC and card numbers, asks Gemini for category and severity, then scores the ticket P1 to P5 and sends it to Cyber, HR, Finance or Infra.",
         points: ["Prompt-injection screening", "PII redaction before the AI", "Rubric scoring P1–P5", "Dashboard and analytics"],
         stack: ["Python", "Flask", "Gemini", "SQLite", "Docker"],
@@ -244,15 +246,15 @@ const en: Dict = {
     },
   },
   skills: {
-    eyebrow: "04 — Skills",
-    title: "Tools I've shipped with.",
-    titleMute: "Drag a row, or hover to slow it down.",
+    eyebrow: "skills",
+    title: "Tools I've shipped with",
+    titleMute: "Drag a row, or hover to slow it down",
     rows: [{ label: "Languages" }, { label: "Web & frameworks" }, { label: "Tools & platforms" }],
     hint: "Drag",
   },
   contact: {
-    eyebrow: "05 — Contact",
-    title: ["Let's build", "something."],
+    eyebrow: "contact",
+    title: ["Let's build", "something"],
     body: "Looking for internships and team projects. The fastest way to see what I'm working on, and to reach me, is GitHub.",
     github: "github.com/moririi",
     top: "Back to top",
@@ -263,15 +265,16 @@ const en: Dict = {
 const ja: Dict = {
   nav: { about: "自己紹介", journey: "経歴", projects: "制作", skills: "スキル", contact: "連絡", menu: "メニューを開く", close: "メニューを閉じる", skip: "本文へ移動" },
   langLabel: "言語",
+  intro: { label: "イントロ", hint: "Enter ↵ で開始", enter: "入る", skip: "イントロをスキップ" },
   hero: {
     eyebrow: "ソフトウェア工学専攻 · シンガポール工科大学",
     name: ["Morikage", "Shinji"],
-    nameJa: "森蔭",
+    nameJa: ["森蔭", "新二"],
     lead: "シンです。48MHzの携帯ゲーム機から、AIを組み込んだFlaskサーバーまで作っています。元QAエンジニアらしく、テストまでしっかり。",
     primary: "制作物を見る",
     secondary: "GitHub",
     terminal: {
-      title: "shin@morikage — zsh",
+      title: "shinji@morikage — zsh",
       comment: "# 好奇心と一緒にどうぞ",
       install: "次のパッケージをインストールします:",
       proceed: "続行しますか? (y)",
@@ -286,9 +289,9 @@ const ja: Dict = {
     scroll: "スクロール",
   },
   about: {
-    eyebrow: "01 — 自己紹介",
-    title: "シンです。",
-    titleMute: "SITでソフトウェア工学を学んでいます。",
+    eyebrow: "about",
+    title: "シンです",
+    titleMute: "SITでソフトウェア工学を学んでいます",
     body: [
       "リパブリック・ポリテクニックでITを学び、OCBC銀行のアプリのテスト自動化を担当。その後、兵役では衛生兵として勤務しました。今はシンガポール工科大学(SIT)で再びコードに向き合っています。",
       "ファームウェア、サーバー、実際に触れる画面、そしてそれが動くことを証明するテスト。問題の全レイヤーに関わるのが好きです。",
@@ -307,9 +310,9 @@ const ja: Dict = {
     photoAlt: "東京の展望台でカメラを持つシン",
   },
   journey: {
-    eyebrow: "02 — 職歴と学歴",
-    title: "これまでの道のり。",
-    titleMute: "コード、銀行のQA、衛生兵、そして再びコードへ。",
+    eyebrow: "journey",
+    title: "これまでの道のり",
+    titleMute: "コード、銀行のQA、衛生兵、そして再びコードへ",
     work: "職歴",
     edu: "学歴",
     entries: [
@@ -369,9 +372,9 @@ const ja: Dict = {
     ],
   },
   projects: {
-    eyebrow: "03 — 制作",
-    title: "SITでの2つの制作。",
-    titleMute: "手のひらサイズのゲーム機と、銀行ヘルプデスクの自動仕分け。",
+    eyebrow: "projects",
+    title: "SITでの2つの制作",
+    titleMute: "手のひらサイズのゲーム機と、銀行ヘルプデスクの自動仕分け",
     repo: "コードを見る",
     watch: "デモを再生",
     items: [
@@ -379,7 +382,7 @@ const ja: Dict = {
         id: "tinyboy",
         code: "ICT1011",
         name: "TinyBoy Arena",
-        tagline: "96×64画面のポケット対戦FPS。",
+        tagline: "96×64画面のポケット対戦FPS",
         body: "48MHz・RAM約32KBの TinyScreen+ 上で動くレイキャスト方式の3D迷路シューター。2台がBluetooth Low Energyで対戦し、ノートPCが試合を記録、スマホがライブで審判、Telegramボットが結果を投稿します。",
         points: ["約30〜40FPSのレイキャスター", "BLEで毎秒10パケットの1対1", "スマホでライブ観戦・審判", "3Dプリントのミニ筐体"],
         stack: ["C++", "Arduino", "Python", "WebSocket", "BLE"],
@@ -390,7 +393,7 @@ const ja: Dict = {
         id: "htprs",
         code: "INF1103",
         name: "HTPRS",
-        tagline: "チケットを自分で仕分けるヘルプデスク。",
+        tagline: "チケットを自分で仕分けるヘルプデスク",
         body: "銀行のITヘルプデスク向けチケット優先度付け・振り分けシステム。プロンプトインジェクションを検知し、NRICやカード番号を伏せ字にしてから Gemini にカテゴリと深刻度を判定させ、P1〜P5で採点して Cyber・HR・Finance・Infra へ振り分けます。",
         points: ["プロンプトインジェクション検知", "AI送信前の個人情報マスク", "ルーブリックでP1〜P5を採点", "ダッシュボードと分析"],
         stack: ["Python", "Flask", "Gemini", "SQLite", "Docker"],
@@ -410,15 +413,15 @@ const ja: Dict = {
     },
   },
   skills: {
-    eyebrow: "04 — スキル",
-    title: "使ってきたツール。",
-    titleMute: "ドラッグで動かせます。ホバーで減速。",
+    eyebrow: "skills",
+    title: "使ってきたツール",
+    titleMute: "ドラッグで動かせて、ホバーで減速します",
     rows: [{ label: "言語" }, { label: "Web・フレームワーク" }, { label: "ツール・環境" }],
     hint: "ドラッグ",
   },
   contact: {
-    eyebrow: "05 — 連絡",
-    title: ["一緒に", "作りましょう。"],
+    eyebrow: "contact",
+    title: ["一緒に", "作りましょう"],
     body: "インターンやチーム制作の機会を探しています。今取り組んでいることは GitHub で見られます。連絡もそちらからどうぞ。",
     github: "github.com/moririi",
     top: "トップへ戻る",

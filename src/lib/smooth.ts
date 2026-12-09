@@ -6,10 +6,20 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 let lenis: Lenis | null = null;
+let locked = false;
+
+/** Freeze page scrolling (used while the intro covers the page). */
+export function setScrollLocked(on: boolean) {
+  locked = on;
+  document.documentElement.style.overflow = on ? "hidden" : "";
+  if (on) lenis?.stop();
+  else lenis?.start();
+}
 
 export function startSmoothScroll() {
   if (lenis || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
   lenis = new Lenis({ lerp: 0.1, anchors: false, autoRaf: false });
+  if (locked) lenis.stop();
   lenis.on("scroll", ScrollTrigger.update);
   const tick = (time: number) => lenis?.raf(time * 1000);
   gsap.ticker.add(tick);

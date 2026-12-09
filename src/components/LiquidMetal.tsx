@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { isIntroDone } from "../lib/intro";
 
 /**
  * Full-bleed liquid-chrome background: morphing metaballs shaded as polished metal,
@@ -115,9 +116,9 @@ void main(){
 
   // background: near-black with a violet bloom around the metal
   float d = length(p - uCenter);
-  vec3 bg = vec3(0.027, 0.024, 0.043);
-  bg += vec3(0.30, 0.13, 0.62) * 0.32 * exp(-d * 2.4 / uScale);
-  bg += vec3(0.55, 0.36, 0.96) * 0.22 * smoothstep(0.35, 0.98, f) * (1.0 - inside);
+  vec3 bg = vec3(0.035, 0.031, 0.055);
+  bg += vec3(0.30, 0.13, 0.62) * 0.16 * exp(-d * 2.8 / uScale);
+  bg += vec3(0.55, 0.36, 0.96) * 0.12 * smoothstep(0.35, 0.98, f) * (1.0 - inside);
   float vign = smoothstep(1.4, 0.2, length(p * vec2(0.8, 1.0)));
   bg *= mix(0.6, 1.0, vign);
 
@@ -218,13 +219,13 @@ export default function LiquidMetal({ className = "" }: { className?: string }) 
       gl.viewport(0, 0, w, h);
       const aspect = rect.width / Math.max(rect.height, 1);
       if (aspect >= 1.1) {
-        center.x = aspect * 0.2;
-        center.y = 0.02;
-        scale = 1.05;
+        center.x = aspect * 0.12;
+        center.y = -0.02;
+        scale = 0.92;
       } else {
         center.x = 0;
-        center.y = 0.22;
-        scale = Math.min(0.85, aspect * 1.1);
+        center.y = 0.27;
+        scale = Math.min(0.72, aspect * 0.95);
       }
       if (!mouse.on) {
         mouse.x = target.x = center.x;
@@ -262,8 +263,13 @@ export default function LiquidMetal({ className = "" }: { className?: string }) 
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    let drewOnce = false;
     const loop = (now: number) => {
-      draw(now);
+      // one frame for the backdrop, then idle until the intro has opened the page
+      if (isIntroDone() || !drewOnce) {
+        draw(now);
+        drewOnce = true;
+      }
       if (visible && !reduce) raf = requestAnimationFrame(loop);
     };
 
@@ -305,7 +311,6 @@ export default function LiquidMetal({ className = "" }: { className?: string }) 
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, []);
 
@@ -316,7 +321,7 @@ export default function LiquidMetal({ className = "" }: { className?: string }) 
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(38% 46% at 70% 50%, #ece9f7 0%, #8d86a8 32%, #2b2540 52%, rgba(76,29,149,0.55) 62%, rgba(7,6,11,0) 78%), #07060b",
+            "radial-gradient(38% 46% at 70% 50%, #ece9f7 0%, #8d86a8 32%, #2b2540 52%, rgba(76,29,149,0.55) 62%, rgba(9,8,14,0) 78%), #09080e",
         }}
       />
       {!failed && <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />}

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Header from "./components/Header";
+import Intro from "./components/Intro";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Journey from "./components/Journey";
@@ -26,6 +27,7 @@ export default function App() {
 
   return (
     <>
+      <Intro />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />

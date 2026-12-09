@@ -1,24 +1,31 @@
 @import "tailwindcss";
 
+/*
+ * Direction: a terminal at night and polished steel.
+ * Quiet ink neutrals with a faint violet tint, one violet accent used rarely,
+ * and chrome kept for one moment only: the hero name over the liquid-metal blob.
+ */
 @theme {
-  --color-void: #07060b;
-  --color-night: #0e0c15;
-  --color-panel: #14111d;
-  --color-line: #2a2538;
-  --color-ink: #f2f0f7;
-  --color-mute: #a39fb4;
-  --color-plum: #8b5cf6;
-  --color-plum-soft: #b9a6ff;
-  --color-plum-deep: #4c1d95;
-  --color-chrome: #d9d8e3;
-  --color-steel: #5b5870;
+  /* neutral ramp, ink tinted toward violet */
+  --color-void: #09080e; /* page */
+  --color-night: #111017; /* card */
+  --color-panel: #18161f; /* raised: inputs, active segments, tags */
+  --color-line: rgb(238 236 244 / 0.09); /* hairline */
+  --color-line-strong: rgb(238 236 244 / 0.16);
+  --color-ink: #eeecf4; /* primary text */
+  --color-mute: #a7a3b5; /* secondary text */
+  --color-faint: #827e92; /* muted meta */
+
+  /* one accent */
+  --color-plum: #9d7dff;
 
   --font-display: "Clash Display", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Geist", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "Zen Kaku Gothic New", ui-monospace, monospace;
   --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* one easing curve for the whole site */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -34,17 +41,29 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
+  /* CJK strokes are dense: headings need more weight to separate from body */
+  html:lang(ja) :is(h1, h2, h3) {
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  html:lang(ja) :is(p, li, dd) {
+    line-height: 1.7;
+  }
   body {
     font-family: var(--font-sans);
     min-height: 100vh;
     overflow-x: clip;
   }
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
   ::selection {
     background: var(--color-plum);
-    color: white;
+    color: #09080e;
   }
   :focus-visible {
-    outline: 2px solid var(--color-plum-soft);
+    outline: 2px solid var(--color-plum);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -71,7 +90,17 @@ html.lenis body {
     padding-inline: clamp(20px, 4vw, 56px);
   }
 
-  /* Liquid-metal text */
+  /* Section rhythm: 96 on phones, 128 on desktop */
+  .section {
+    padding-block: 96px;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 128px;
+    }
+  }
+
+  /* Liquid-metal lettering. Used for the hero name only, static. */
   .chrome-text {
     background-image: linear-gradient(
       172deg,
@@ -81,101 +110,88 @@ html.lenis body {
       #2f2a40 50%,
       #c9c3e6 58%,
       #ffffff 70%,
-      #a996ff 86%,
+      #b7a6f2 86%,
       #f4f1ff 100%
     );
-    background-size: 100% 220%;
-    background-position: 50% 0%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: chrome-flow 9s ease-in-out infinite alternate;
-  }
-  @keyframes chrome-flow {
-    to {
-      background-position: 50% 100%;
-    }
   }
 
-  /* Chrome edge for frames and tiles */
-  .chrome-edge {
-    position: relative;
-    isolation: isolate;
-  }
-  .chrome-edge::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(150deg, #ffffff 0%, #6e6984 30%, #1d1a28 50%, #a996ff 75%, #ffffff 100%);
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 2;
+  /* Hairline frame for photos, the video and the app mock */
+  .frame {
+    border: 1px solid var(--color-line);
   }
 
-  /* Silver tile used behind app icons */
-  .metal-tile {
-    background:
-      radial-gradient(120% 80% at 30% 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 60%),
-      linear-gradient(160deg, #f4f3f9 0%, #c7c5d3 45%, #9d99b0 55%, #e6e4ef 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.25),
-      0 10px 30px -12px rgba(139, 92, 246, 0.55);
+  /* Light tile behind app logos, so dark marks like Next.js and GitHub read */
+  .icon-tile {
+    background: #f1f0f5;
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12);
   }
 
-  .eyebrow {
+  /* Section label: the terminal path, the site's one signature detail */
+  .path {
     font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-plum-soft);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-faint);
+  }
+  .path::before {
+    content: "~/";
+    color: var(--color-plum);
   }
 
-  /* Buttons: step on hover, press on click */
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .sub-section {
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--color-mute);
+    max-width: 36rem;
+  }
+
+  /* Buttons: colour step on hover, instant press on pointer-down */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     min-height: 48px;
-    padding: 0 22px;
-    border-radius: 999px;
+    padding: 0 20px;
+    border-radius: 10px;
     font-weight: 500;
     font-size: 15px;
     transition:
-      transform 0.25s var(--ease-out-expo),
-      background-color 0.25s,
-      box-shadow 0.25s,
-      color 0.25s;
-  }
-  .btn:hover {
-    transform: translateY(-2px);
+      background-color 160ms var(--ease-out-expo),
+      border-color 160ms var(--ease-out-expo),
+      color 160ms var(--ease-out-expo),
+      transform 100ms ease-out;
   }
   .btn:active {
-    transform: translateY(0) scale(0.97);
+    transform: scale(0.97);
   }
   .btn-primary {
-    background: linear-gradient(180deg, #ffffff, #d4d1e2);
-    color: #0b0910;
-    box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+    background: var(--color-ink);
+    color: #09080e;
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18);
   }
   .btn-primary:hover {
-    box-shadow: 0 16px 40px -10px rgba(139, 92, 246, 0.9), inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+    background: #ffffff;
   }
   .btn-ghost {
     border: 1px solid var(--color-line);
+    background: var(--color-panel);
     color: var(--color-ink);
-    background: rgba(255, 255, 255, 0.03);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
   }
   .btn-ghost:hover {
-    border-color: var(--color-plum);
-    background: rgba(139, 92, 246, 0.12);
+    border-color: var(--color-line-strong);
+    background: #1f1c28;
   }
 
   /* Underline that draws on hover */
@@ -184,7 +200,9 @@ html.lenis body {
     background-size: 0% 1px;
     background-repeat: no-repeat;
     background-position: 0 100%;
-    transition: background-size 0.35s var(--ease-out-expo), color 0.2s;
+    transition:
+      background-size 300ms var(--ease-out-expo),
+      color 160ms var(--ease-out-expo);
   }
   .link-draw:hover {
     background-size: 100% 1px;
@@ -194,26 +212,21 @@ html.lenis body {
     overflow: hidden;
   }
   .photo-frame img {
-    transition: transform 0.7s var(--ease-out-expo);
+    transition: transform 500ms var(--ease-out-expo);
   }
   .photo-frame:hover img {
-    transform: scale(1.03);
+    transform: scale(1.02);
   }
 
-  .lift {
-    transition: transform 0.35s var(--ease-out-expo), border-color 0.3s;
+  /* Linked cards: a surface step, not a jump */
+  .card-link {
+    transition:
+      border-color 160ms var(--ease-out-expo),
+      background-color 160ms var(--ease-out-expo);
   }
-  .lift:hover {
-    transform: translateY(-2px);
-  }
-
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.06;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  .card-link:hover {
+    border-color: var(--color-line-strong);
+    background-color: var(--color-panel);
   }
 }
 
@@ -231,15 +244,6 @@ html.lenis body {
   animation: caret 1s steps(1) infinite;
 }
 
-@keyframes pulse-run {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(400%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -250,26 +254,10 @@ html.lenis body {
   }
 }
 
-@keyframes scrollcue {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
-  }
-}
-
-@keyframes step-glow {
-  0%,
-  60%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
-    background-color: #0f0d17;
-    color: var(--color-plum-soft);
-  }
-  15% {
-    box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.18), 0 0 18px rgba(139, 92, 246, 0.9);
-    background-color: var(--color-plum);
-    color: white;
+/* Translucent chrome turns solid for people who ask for less transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .material {
+    background-color: var(--color-void) !important;
+    backdrop-filter: none !important;
   }
 }
