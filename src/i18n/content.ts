@@ -248,7 +248,7 @@ const en: Dict = {
   skills: {
     eyebrow: "skills",
     title: "Tools I've shipped with",
-    titleMute: "Drag a row, or hover to slow it down",
+    titleMute: "Drag to spin it, or hover to slow it down",
     rows: [{ label: "Languages" }, { label: "Web & frameworks" }, { label: "Tools & platforms" }],
     hint: "Drag",
   },
@@ -415,7 +415,7 @@ const ja: Dict = {
   skills: {
     eyebrow: "skills",
     title: "使ってきたツール",
-    titleMute: "ドラッグで動かせて、ホバーで減速します",
+    titleMute: "ドラッグで回せて、ホバーで減速します",
     rows: [{ label: "言語" }, { label: "Web・フレームワーク" }, { label: "ツール・環境" }],
     hint: "ドラッグ",
   },
