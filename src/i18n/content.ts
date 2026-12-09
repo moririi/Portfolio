@@ -1,0 +1,463 @@
+export type Lang = "en" | "ja";
+
+export const GITHUB_URL = "https://github.com/moririi";
+
+type Entry = {
+  id: string;
+  kind: "work" | "edu";
+  date: string;
+  org: string;
+  role: string;
+  logo?: string;
+  photo?: string;
+  photoAlt?: string;
+  points: string[];
+};
+
+type Project = {
+  id: string;
+  code: string;
+  name: string;
+  tagline: string;
+  body: string;
+  points: string[];
+  stack: string[];
+  repo: string;
+  video?: string;
+};
+
+export type Dict = {
+  nav: { about: string; journey: string; projects: string; skills: string; contact: string; menu: string; close: string; skip: string };
+  langLabel: string;
+  hero: {
+    eyebrow: string;
+    name: string[];
+    nameJa: string;
+    lead: string;
+    primary: string;
+    secondary: string;
+    terminal: { title: string; comment: string; install: string; proceed: string; lines: [string, string][] };
+    scroll: string;
+  };
+  about: {
+    eyebrow: string;
+    title: string;
+    titleMute: string;
+    body: string[];
+    facts: { k: string; v: string }[];
+    offTitle: string;
+    off: { glyph: string; label: string; note: string }[];
+    photoAlt: string;
+  };
+  journey: {
+    eyebrow: string;
+    title: string;
+    titleMute: string;
+    work: string;
+    edu: string;
+    entries: Entry[];
+  };
+  projects: {
+    eyebrow: string;
+    title: string;
+    titleMute: string;
+    repo: string;
+    watch: string;
+    items: Project[];
+    htprs: {
+      ticket: string;
+      ticketBody: string;
+      steps: string[];
+      fields: { k: string; v: string }[];
+      route: string;
+    };
+  };
+  skills: {
+    eyebrow: string;
+    title: string;
+    titleMute: string;
+    rows: { label: string }[];
+    hint: string;
+  };
+  contact: {
+    eyebrow: string;
+    title: string[];
+    body: string;
+    github: string;
+    top: string;
+    built: string;
+  };
+};
+
+const en: Dict = {
+  nav: { about: "About", journey: "Journey", projects: "Projects", skills: "Skills", contact: "Contact", menu: "Open menu", close: "Close menu", skip: "Skip to content" },
+  langLabel: "Language",
+  hero: {
+    eyebrow: "Software Engineering student · SIT, Singapore",
+    name: ["Morikage", "Shinji"],
+    nameJa: "森蔭",
+    lead: "I'm Shin. I build things that run on everything from a 48 MHz handheld to a Flask server with an AI in the loop, and I test them like a former QA engineer.",
+    primary: "See my projects",
+    secondary: "GitHub",
+    terminal: {
+      title: "shin@morikage — zsh",
+      comment: "# best viewed with curiosity",
+      install: "Need to install the following packages:",
+      proceed: "Ok to proceed? (y)",
+      lines: [
+        ["Student", "Software Engineering · SIT"],
+        ["Shipped", "TinyBoy Arena · HTPRS"],
+        ["Tested", "OCBC · Tricentis Tosca"],
+        ["Served", "SAF Medical Corps · Medic"],
+        ["Fuelled", "food · gym · anime"],
+      ],
+    },
+    scroll: "Scroll",
+  },
+  about: {
+    eyebrow: "01 — About",
+    title: "Hi, I'm Shin.",
+    titleMute: "Software Engineering student at SIT.",
+    body: [
+      "I studied IT at Republic Polytechnic, wrote test automation for OCBC's apps, then served my National Service as a medic. Now I'm back in code at the Singapore Institute of Technology.",
+      "I like the full stack of a problem: the firmware, the server, the screen someone actually touches, and the tests that prove it works.",
+    ],
+    facts: [
+      { k: "Based in", v: "Singapore" },
+      { k: "Studying", v: "Software Engineering, SIT" },
+      { k: "Before", v: "QA at OCBC · Medic in the SAF" },
+    ],
+    offTitle: "Off the clock",
+    off: [
+      { glyph: "食", label: "Food", note: "Will cross the island for a good bowl." },
+      { glyph: "鍛", label: "Gym", note: "Consistency over ego lifts." },
+      { glyph: "アニメ", label: "Anime", note: "Always mid-season on something." },
+    ],
+    photoAlt: "Shin holding a camera on a rooftop above Tokyo",
+  },
+  journey: {
+    eyebrow: "02 — Experience & Education",
+    title: "The path so far.",
+    titleMute: "Code, banking QA, a medic's kit, and back to code.",
+    work: "Work",
+    edu: "Education",
+    entries: [
+      {
+        id: "sit",
+        kind: "edu",
+        date: "Now",
+        org: "Singapore Institute of Technology",
+        role: "Software Engineering",
+        points: [
+          "Team projects across embedded systems, Python and AI integration, including TinyBoy Arena and HTPRS.",
+        ],
+      },
+      {
+        id: "saf",
+        kind: "work",
+        date: "Aug 2024 — Completed",
+        org: "Singapore Armed Forces",
+        role: "Service Medic",
+        logo: "/logos/saf.png",
+        photo: "/photos/saf-medic.jpg",
+        photoAlt: "Shin with fellow medics outside SAF Medical Corps headquarters",
+        points: [
+          "Gave camp patients care on every shift: dispensing medication, blood draws, vaccinations and wound treatment.",
+          "Supported doctors during medical procedures and emergencies.",
+        ],
+      },
+      {
+        id: "ocbc",
+        kind: "work",
+        date: "Mar 2023 — May 2024",
+        org: "OCBC",
+        role: "Test Automation Engineer",
+        logo: "/logos/ocbc.png",
+        photo: "/photos/ocbc.jpg",
+        photoAlt: "Shin with the OCBC Future Smart cohort at Grow Your Way: Expedition 2023",
+        points: [
+          "Tested mobile and web banking software; wrote and documented test cases against user stories.",
+          "Built automation scripts in Tricentis Tosca and ran regression testing before releases.",
+        ],
+      },
+      {
+        id: "rp",
+        kind: "edu",
+        date: "2021 — 2024",
+        org: "Republic Polytechnic",
+        role: "Diploma in Information Technology",
+        logo: "/logos/rp.png",
+        photo: "/photos/rp-grad.jpg",
+        photoAlt: "Shin in graduation robes with classmates and a lecturer at Republic Polytechnic",
+        points: ["Computer systems, software development, networking and cybersecurity."],
+      },
+      {
+        id: "sgs",
+        kind: "edu",
+        date: "2016 — 2020",
+        org: "Serangoon Garden Secondary School",
+        role: "N and O Levels",
+        logo: "/logos/sgs.png",
+        points: ["N Level certificate in Secondary 4, then O Level certificate in Secondary 5."],
+      },
+    ],
+  },
+  projects: {
+    eyebrow: "03 — Projects",
+    title: "Two builds from SIT.",
+    titleMute: "One fits in your palm, one triages a bank's helpdesk.",
+    repo: "View the code",
+    watch: "Play the demo",
+    items: [
+      {
+        id: "tinyboy",
+        code: "ICT1011",
+        name: "TinyBoy Arena",
+        tagline: "A pocket multiplayer FPS on a 96×64 screen.",
+        body: "A raycast 3D maze shooter running on a TinyScreen+ with a 48 MHz chip and about 32 KB of RAM. Two handhelds duel over Bluetooth Low Energy while a laptop records the match, phones referee it live and a Telegram bot posts the results.",
+        points: ["Raycaster at ~30–40 FPS", "1v1 over BLE, 10 packets a second", "Live dashboard and referee on any phone", "3D-printed arcade cabinet"],
+        stack: ["C++", "Arduino", "Python", "WebSocket", "BLE"],
+        repo: "https://github.com/moririi/ICT1011",
+        video: "vlQPMvbvyPE",
+      },
+      {
+        id: "htprs",
+        code: "INF1103",
+        name: "HTPRS",
+        tagline: "A helpdesk that sorts its own tickets.",
+        body: "A ticket prioritisation and routing system for a bank's IT helpdesk. It screens for prompt injection, redacts NRIC and card numbers, asks Gemini for category and severity, then scores the ticket P1 to P5 and sends it to Cyber, HR, Finance or Infra.",
+        points: ["Prompt-injection screening", "PII redaction before the AI", "Rubric scoring P1–P5", "Dashboard and analytics"],
+        stack: ["Python", "Flask", "Gemini", "SQLite", "Docker"],
+        repo: "https://github.com/JCSE03/INF1103-Project-P9-G1",
+      },
+    ],
+    htprs: {
+      ticket: "VPN drops every 10 minutes",
+      ticketBody: "Whole finance floor affected. My NRIC is ▇▇▇▇▇▇▇▇▇ if needed.",
+      steps: ["Screened", "Redacted", "Gemini", "Scored"],
+      fields: [
+        { k: "Category", v: "Network" },
+        { k: "Affected", v: "24 users" },
+        { k: "Confidence", v: "91%" },
+      ],
+      route: "Routed to Infra",
+    },
+  },
+  skills: {
+    eyebrow: "04 — Skills",
+    title: "Tools I've shipped with.",
+    titleMute: "Drag a row, or hover to slow it down.",
+    rows: [{ label: "Languages" }, { label: "Web & frameworks" }, { label: "Tools & platforms" }],
+    hint: "Drag",
+  },
+  contact: {
+    eyebrow: "05 — Contact",
+    title: ["Let's build", "something."],
+    body: "Looking for internships and team projects. The fastest way to see what I'm working on, and to reach me, is GitHub.",
+    github: "github.com/moririi",
+    top: "Back to top",
+    built: "Built with React, GSAP and Lenis.",
+  },
+};
+
+const ja: Dict = {
+  nav: { about: "自己紹介", journey: "経歴", projects: "制作", skills: "スキル", contact: "連絡", menu: "メニューを開く", close: "メニューを閉じる", skip: "本文へ移動" },
+  langLabel: "言語",
+  hero: {
+    eyebrow: "ソフトウェア工学専攻 · シンガポール工科大学",
+    name: ["Morikage", "Shinji"],
+    nameJa: "森蔭",
+    lead: "シンです。48MHzの携帯ゲーム機から、AIを組み込んだFlaskサーバーまで作っています。元QAエンジニアらしく、テストまでしっかり。",
+    primary: "制作物を見る",
+    secondary: "GitHub",
+    terminal: {
+      title: "shin@morikage — zsh",
+      comment: "# 好奇心と一緒にどうぞ",
+      install: "次のパッケージをインストールします:",
+      proceed: "続行しますか? (y)",
+      lines: [
+        ["在学", "ソフトウェア工学 · SIT"],
+        ["制作", "TinyBoy Arena · HTPRS"],
+        ["検証", "OCBC · Tricentis Tosca"],
+        ["兵役", "SAF 衛生部隊 · 衛生兵"],
+        ["燃料", "グルメ · ジム · アニメ"],
+      ],
+    },
+    scroll: "スクロール",
+  },
+  about: {
+    eyebrow: "01 — 自己紹介",
+    title: "シンです。",
+    titleMute: "SITでソフトウェア工学を学んでいます。",
+    body: [
+      "リパブリック・ポリテクニックでITを学び、OCBC銀行のアプリのテスト自動化を担当。その後、兵役では衛生兵として勤務しました。今はシンガポール工科大学(SIT)で再びコードに向き合っています。",
+      "ファームウェア、サーバー、実際に触れる画面、そしてそれが動くことを証明するテスト。問題の全レイヤーに関わるのが好きです。",
+    ],
+    facts: [
+      { k: "拠点", v: "シンガポール" },
+      { k: "専攻", v: "ソフトウェア工学 (SIT)" },
+      { k: "これまで", v: "OCBCでQA · SAFで衛生兵" },
+    ],
+    offTitle: "オフの日は",
+    off: [
+      { glyph: "食", label: "グルメ", note: "美味しい一杯のためなら島の端まで。" },
+      { glyph: "鍛", label: "ジム", note: "見栄より継続。" },
+      { glyph: "アニメ", label: "アニメ", note: "いつも何かを今期視聴中。" },
+    ],
+    photoAlt: "東京の展望台でカメラを持つシン",
+  },
+  journey: {
+    eyebrow: "02 — 職歴と学歴",
+    title: "これまでの道のり。",
+    titleMute: "コード、銀行のQA、衛生兵、そして再びコードへ。",
+    work: "職歴",
+    edu: "学歴",
+    entries: [
+      {
+        id: "sit",
+        kind: "edu",
+        date: "現在",
+        org: "シンガポール工科大学 (SIT)",
+        role: "ソフトウェア工学",
+        points: ["組み込み、Python、AI連携のチーム制作。TinyBoy Arena や HTPRS など。"],
+      },
+      {
+        id: "saf",
+        kind: "work",
+        date: "2024年8月 — 満了",
+        org: "シンガポール国軍 (SAF)",
+        role: "衛生兵",
+        logo: "/logos/saf.png",
+        photo: "/photos/saf-medic.jpg",
+        photoAlt: "SAF衛生部隊本部の前で仲間の衛生兵と並ぶシン",
+        points: ["基地内の患者対応:投薬、採血、予防接種、創傷処置。", "医療処置や緊急時に軍医をサポート。"],
+      },
+      {
+        id: "ocbc",
+        kind: "work",
+        date: "2023年3月 — 2024年5月",
+        org: "OCBC銀行",
+        role: "テスト自動化エンジニア",
+        logo: "/logos/ocbc.png",
+        photo: "/photos/ocbc.jpg",
+        photoAlt: "OCBC Future Smart の仲間と Grow Your Way: Expedition 2023 に参加するシン",
+        points: [
+          "モバイル・Webバンキングのテスト。ユーザーストーリーに沿ったテストケースを作成・文書化。",
+          "Tricentis Tosca で自動化スクリプトを作成し、リリース前の回帰テストを実施。",
+        ],
+      },
+      {
+        id: "rp",
+        kind: "edu",
+        date: "2021 — 2024",
+        org: "リパブリック・ポリテクニック",
+        role: "情報技術ディプロマ",
+        logo: "/logos/rp.png",
+        photo: "/photos/rp-grad.jpg",
+        photoAlt: "リパブリック・ポリテクニックの卒業式でガウン姿のシンと同級生、講師",
+        points: ["コンピューターシステム、ソフトウェア開発、ネットワーク、サイバーセキュリティ。"],
+      },
+      {
+        id: "sgs",
+        kind: "edu",
+        date: "2016 — 2020",
+        org: "セラングーン・ガーデン中等学校",
+        role: "Nレベル・Oレベル",
+        logo: "/logos/sgs.png",
+        points: ["中等4年でNレベル、中等5年でOレベルを取得。"],
+      },
+    ],
+  },
+  projects: {
+    eyebrow: "03 — 制作",
+    title: "SITでの2つの制作。",
+    titleMute: "手のひらサイズのゲーム機と、銀行ヘルプデスクの自動仕分け。",
+    repo: "コードを見る",
+    watch: "デモを再生",
+    items: [
+      {
+        id: "tinyboy",
+        code: "ICT1011",
+        name: "TinyBoy Arena",
+        tagline: "96×64画面のポケット対戦FPS。",
+        body: "48MHz・RAM約32KBの TinyScreen+ 上で動くレイキャスト方式の3D迷路シューター。2台がBluetooth Low Energyで対戦し、ノートPCが試合を記録、スマホがライブで審判、Telegramボットが結果を投稿します。",
+        points: ["約30〜40FPSのレイキャスター", "BLEで毎秒10パケットの1対1", "スマホでライブ観戦・審判", "3Dプリントのミニ筐体"],
+        stack: ["C++", "Arduino", "Python", "WebSocket", "BLE"],
+        repo: "https://github.com/moririi/ICT1011",
+        video: "vlQPMvbvyPE",
+      },
+      {
+        id: "htprs",
+        code: "INF1103",
+        name: "HTPRS",
+        tagline: "チケットを自分で仕分けるヘルプデスク。",
+        body: "銀行のITヘルプデスク向けチケット優先度付け・振り分けシステム。プロンプトインジェクションを検知し、NRICやカード番号を伏せ字にしてから Gemini にカテゴリと深刻度を判定させ、P1〜P5で採点して Cyber・HR・Finance・Infra へ振り分けます。",
+        points: ["プロンプトインジェクション検知", "AI送信前の個人情報マスク", "ルーブリックでP1〜P5を採点", "ダッシュボードと分析"],
+        stack: ["Python", "Flask", "Gemini", "SQLite", "Docker"],
+        repo: "https://github.com/JCSE03/INF1103-Project-P9-G1",
+      },
+    ],
+    htprs: {
+      ticket: "VPNが10分ごとに切れる",
+      ticketBody: "経理フロア全体で発生。必要ならNRICは ▇▇▇▇▇▇▇▇▇ です。",
+      steps: ["検査", "マスク", "Gemini", "採点"],
+      fields: [
+        { k: "カテゴリ", v: "ネットワーク" },
+        { k: "影響", v: "24名" },
+        { k: "信頼度", v: "91%" },
+      ],
+      route: "Infra へ振り分け",
+    },
+  },
+  skills: {
+    eyebrow: "04 — スキル",
+    title: "使ってきたツール。",
+    titleMute: "ドラッグで動かせます。ホバーで減速。",
+    rows: [{ label: "言語" }, { label: "Web・フレームワーク" }, { label: "ツール・環境" }],
+    hint: "ドラッグ",
+  },
+  contact: {
+    eyebrow: "05 — 連絡",
+    title: ["一緒に", "作りましょう。"],
+    body: "インターンやチーム制作の機会を探しています。今取り組んでいることは GitHub で見られます。連絡もそちらからどうぞ。",
+    github: "github.com/moririi",
+    top: "トップへ戻る",
+    built: "React・GSAP・Lenis で制作。",
+  },
+};
+
+export const dicts: Record<Lang, Dict> = { en, ja };
+
+export type Skill = { name: string; icon?: string };
+
+export const skillRows: Skill[][] = [
+  [
+    { name: "TypeScript", icon: "typescript" },
+    { name: "JavaScript", icon: "javascript" },
+    { name: "Python", icon: "python" },
+    { name: "Java", icon: "java" },
+    { name: "C++", icon: "cplusplus" },
+    { name: "HTML", icon: "html5" },
+    { name: "CSS", icon: "css3" },
+  ],
+  [
+    { name: "React", icon: "react" },
+    { name: "Next.js", icon: "nextjs" },
+    { name: "Node.js", icon: "nodejs" },
+    { name: "Tailwind CSS", icon: "tailwindcss" },
+    { name: "Sass", icon: "sass" },
+    { name: "Flask", icon: "flask" },
+    { name: "Vite", icon: "vitejs" },
+  ],
+  [
+    { name: "Git", icon: "git" },
+    { name: "GitHub", icon: "github" },
+    { name: "Docker", icon: "docker" },
+    { name: "VS Code", icon: "vscode" },
+    { name: "Figma", icon: "figma" },
+    { name: "Arduino", icon: "arduino" },
+    { name: "MySQL", icon: "mysql" },
+    { name: "SQLite", icon: "sqlite" },
+    { name: "Tricentis Tosca" },
+  ],
+];
