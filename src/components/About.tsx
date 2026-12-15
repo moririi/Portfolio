@@ -1,11 +1,46 @@
+import { useRef } from "react";
 import { useLang } from "../i18n/LangProvider";
+import { gsap, useGSAP } from "../lib/smooth";
+
+/** Words for English, word-ish segments for Japanese, with spaces kept as plain text. */
+function tokens(text: string, lang: string): string[] {
+  if (lang === "ja") {
+    const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: object) => { segment(t: string): Iterable<{ segment: string }> } }).Segmenter;
+    if (Seg) return Array.from(new Seg("ja", { granularity: "word" }).segment(text), (s) => s.segment);
+    return Array.from(text);
+  }
+  return text.split(/(\s+)/);
+}
 
 export default function About() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const a = t.about;
+  const root = useRef<HTMLElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+
+  // the two paragraphs light up word by word as they scroll through the screen
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          "[data-w]",
+          { opacity: 0.22 },
+          {
+            opacity: 1,
+            ease: "none",
+            stagger: 0.1,
+            scrollTrigger: { trigger: body.current, start: "top 80%", end: "bottom 45%", scrub: 0.4 },
+          },
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [lang], revertOnUpdate: true },
+  );
 
   return (
-    <section id="about" aria-labelledby="about-title" className="section relative outline-none">
+    <section ref={root} id="about" aria-labelledby="about-title" className="section relative outline-none">
       <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="frame photo-frame relative aspect-[4/5] self-start rounded-[20px] bg-night max-lg:order-2 max-lg:max-h-[560px] max-lg:w-full">
           <img
@@ -36,9 +71,19 @@ export default function About() {
           </h2>
           <p className="sub-section mt-4">{a.titleMute}</p>
 
-          <div className="mt-8 max-w-[60ch] space-y-4 text-[17px] leading-7 text-mute">
-            {a.body.map((p) => (
-              <p key={p}>{p}</p>
+          <div ref={body} className="mt-8 max-w-[60ch] space-y-4 text-[17px] leading-7 text-ink">
+            {a.body.map((para) => (
+              <p key={para}>
+                {tokens(para, lang).map((tok, i) =>
+                  /^\s+$/.test(tok) ? (
+                    tok
+                  ) : (
+                    <span key={i} data-w>
+                      {tok}
+                    </span>
+                  ),
+                )}
+              </p>
             ))}
           </div>
 

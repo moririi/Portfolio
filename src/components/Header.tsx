@@ -83,7 +83,7 @@ export default function Header() {
             <span className="grid size-8 place-items-center rounded-lg border border-line-strong font-display text-[13px] font-semibold text-ink">
               MS
             </span>
-            <span className="hidden text-[15px] font-medium text-ink sm:inline">{lang === "ja" ? "森蔭 新二" : "Morikage Shinji"}</span>
+            <span className="hidden text-[15px] font-medium text-ink sm:inline">{lang === "ja" ? "森蔭新二" : "Morikage Shinji"}</span>
           </a>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">

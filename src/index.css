@@ -39,6 +39,7 @@
     font-family: var(--font-jp);
     line-break: strict;
     word-break: keep-all;
+    word-break: auto-phrase; /* breaks between phrases where supported, keep-all elsewhere */
     overflow-wrap: anywhere;
   }
   /* CJK strokes are dense: headings need more weight to separate from body */
@@ -147,12 +148,14 @@ html.lenis body {
     font-size: clamp(40px, 5vw, 64px);
     line-height: 1.04;
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
   .sub-section {
     font-size: 18px;
     line-height: 28px;
     color: var(--color-mute);
     max-width: 36rem;
+    text-wrap: pretty;
   }
 
   /* Buttons: colour step on hover, instant press on pointer-down */

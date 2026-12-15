@@ -33,7 +33,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title =
-      lang === "ja" ? "森蔭 新二 — ソフトウェア工学専攻" : "Morikage Shinji — Software Engineering student";
+      lang === "ja" ? "森蔭新二 — ソフトウェア工学専攻" : "Morikage Shinji — Software Engineering student";
   }, [lang]);
 
   const value = useMemo(() => ({ lang, t: dicts[lang], setLang }), [lang, setLang]);

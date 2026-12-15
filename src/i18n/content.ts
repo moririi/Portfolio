@@ -11,11 +11,16 @@ type Entry = {
   logo?: string;
   photo?: string;
   photoAlt?: string;
+  /** object-position for a photo whose subject is off-centre */
+  photoPos?: string;
+  /** a short tag set on the photo */
+  photoTag?: string;
   points: string[];
 };
 
 type Project = {
   id: string;
+  /** mono meta line: course code or event, and context */
   code: string;
   name: string;
   tagline: string;
@@ -23,6 +28,7 @@ type Project = {
   points: string[];
   stack: string[];
   repo: string;
+  live?: string;
   video?: string;
 };
 
@@ -63,15 +69,12 @@ export type Dict = {
     title: string;
     titleMute: string;
     repo: string;
+    live: string;
     watch: string;
     items: Project[];
-    htprs: {
-      ticket: string;
-      ticketBody: string;
-      steps: string[];
-      fields: { k: string; v: string }[];
-      route: string;
-    };
+    rider: { home: string; building: string };
+    /** alt text for the screenshot of the running HTPRS analytics page */
+    htprs: string;
   };
   skills: {
     eyebrow: string;
@@ -150,7 +153,13 @@ const en: Dict = {
         date: "Now",
         org: "Singapore Institute of Technology",
         role: "Software Engineering",
+        logo: "/logos/sit.jpg",
+        photo: "/photos/hackrift-2026.jpg",
+        photoAlt: "Team LARPis Lazuli and other teams holding their certificates at HackRift 2026",
+        photoPos: "50% 62%",
+        photoTag: "larpedin44",
         points: [
+          "Led team LARPis Lazuli at HackRift 2026, where we built Rider Copilot for delivery riders.",
           "Team projects across embedded systems, Python and AI integration, including TinyBoy Arena and HTPRS.",
         ],
       },
@@ -206,14 +215,31 @@ const en: Dict = {
   },
   projects: {
     eyebrow: "projects",
-    title: "Two builds from SIT",
-    titleMute: "One fits in your palm, one triages a bank's helpdesk",
+    title: "Three recent builds",
+    titleMute: "A copilot for delivery riders, a pocket FPS and a helpdesk that sorts itself",
     repo: "View the code",
+    live: "Try it live",
     watch: "Play the demo",
     items: [
       {
+        id: "ridercopilot",
+        code: "HackRift 2026 · Team lead",
+        name: "Rider Copilot",
+        tagline: "Maps get riders to the building. Rider Copilot gets them to the door",
+        body: "A web app that tells delivery riders a building's rules before they arrive: where to park, whether they can ride in, which lift lobby to use. After each drop-off, a 5-second voice tip in any language becomes a structured rule through Gemini, and nothing is saved until a rider confirms it.",
+        points: [
+          "Voice tips and sign photos become rules",
+          "Ride mode reads the briefing as you slow down",
+          "English, Malay and Chinese, no login",
+          "Any Singapore address through OneMap",
+        ],
+        stack: ["Next.js", "Gemini", "Supabase", "PostGIS", "OneMap"],
+        repo: "https://github.com/moririi/Hackrift-LARPis-Lazuli",
+        live: "https://ridercopilot-sg.vercel.app",
+      },
+      {
         id: "tinyboy",
-        code: "ICT1011",
+        code: "ICT1011 · SIT",
         name: "TinyBoy Arena",
         tagline: "A pocket multiplayer FPS on a 96×64 screen",
         body: "A raycast 3D maze shooter running on a TinyScreen+ with a 48 MHz chip and about 32 KB of RAM. Two handhelds duel over Bluetooth Low Energy while a laptop records the match, phones referee it live and a Telegram bot posts the results.",
@@ -224,7 +250,7 @@ const en: Dict = {
       },
       {
         id: "htprs",
-        code: "INF1103",
+        code: "INF1103 · SIT",
         name: "HTPRS",
         tagline: "A helpdesk that sorts its own tickets",
         body: "A ticket prioritisation and routing system for a bank's IT helpdesk. It screens for prompt injection, redacts NRIC and card numbers, asks Gemini for category and severity, then scores the ticket P1 to P5 and sends it to Cyber, HR, Finance or Infra.",
@@ -233,17 +259,12 @@ const en: Dict = {
         repo: "https://github.com/JCSE03/INF1103-Project-P9-G1",
       },
     ],
-    htprs: {
-      ticket: "VPN drops every 10 minutes",
-      ticketBody: "Whole finance floor affected. My NRIC is ▇▇▇▇▇▇▇▇▇ if needed.",
-      steps: ["Screened", "Redacted", "Gemini", "Scored"],
-      fields: [
-        { k: "Category", v: "Network" },
-        { k: "Affected", v: "24 users" },
-        { k: "Confidence", v: "91%" },
-      ],
-      route: "Routed to Infra",
+    rider: {
+      home: "Rider Copilot home screen: search for the building you are delivering to, with a rider-friendly score for each",
+      building: "Rider Copilot page for The Coralis: score 92, one hassle to know, and a briefing you can play",
     },
+    htprs:
+      "HTPRS analytics page: 19 tickets, 8 urgent, 87% average AI confidence, an AI summary button and a table of tickets at risk of missing their target time",
   },
   skills: {
     eyebrow: "skills",
@@ -322,7 +343,15 @@ const ja: Dict = {
         date: "現在",
         org: "シンガポール工科大学 (SIT)",
         role: "ソフトウェア工学",
-        points: ["組み込み、Python、AI連携のチーム制作。TinyBoy Arena や HTPRS など。"],
+        logo: "/logos/sit.jpg",
+        photo: "/photos/hackrift-2026.jpg",
+        photoAlt: "HackRift 2026 で賞状を手にするチーム LARPis Lazuli と他のチーム",
+        photoPos: "50% 62%",
+        photoTag: "larpedin44",
+        points: [
+          "HackRift 2026 でチーム LARPis Lazuli のリーダーとして、配達ライダー向けの Rider Copilot を制作。",
+          "組み込み、Python、AI連携のチーム制作。TinyBoy Arena や HTPRS など。",
+        ],
       },
       {
         id: "saf",
@@ -373,14 +402,31 @@ const ja: Dict = {
   },
   projects: {
     eyebrow: "projects",
-    title: "SITでの2つの制作",
-    titleMute: "手のひらサイズのゲーム機と、銀行ヘルプデスクの自動仕分け",
+    title: "最近の3つの制作",
+    titleMute: "配達ライダーの副操縦士、ポケット対戦FPS、自分で仕分けるヘルプデスク",
     repo: "コードを見る",
+    live: "実際に試す",
     watch: "デモを再生",
     items: [
       {
+        id: "ridercopilot",
+        code: "HackRift 2026 · チームリーダー",
+        name: "Rider Copilot",
+        tagline: "地図は建物まで。Rider Copilot はその先のドアまで",
+        body: "配達ライダーに、到着前に建物のルールを伝えるWebアプリ。どこに停めるか、バイクで入れるか、どのエレベーターロビーを使うか。配達後に話す5秒の音声メモを Gemini がルールに整理し、ライダーが確認して初めて保存されます。",
+        points: [
+          "音声メモや掲示の写真からルールを作成",
+          "減速するとライドモードが案内を読み上げ",
+          "英語・マレー語・中国語、ログイン不要",
+          "OneMap でシンガポールの全住所に対応",
+        ],
+        stack: ["Next.js", "Gemini", "Supabase", "PostGIS", "OneMap"],
+        repo: "https://github.com/moririi/Hackrift-LARPis-Lazuli",
+        live: "https://ridercopilot-sg.vercel.app",
+      },
+      {
         id: "tinyboy",
-        code: "ICT1011",
+        code: "ICT1011 · SIT",
         name: "TinyBoy Arena",
         tagline: "96×64画面のポケット対戦FPS",
         body: "48MHz・RAM約32KBの TinyScreen+ 上で動くレイキャスト方式の3D迷路シューター。2台がBluetooth Low Energyで対戦し、ノートPCが試合を記録、スマホがライブで審判、Telegramボットが結果を投稿します。",
@@ -391,7 +437,7 @@ const ja: Dict = {
       },
       {
         id: "htprs",
-        code: "INF1103",
+        code: "INF1103 · SIT",
         name: "HTPRS",
         tagline: "チケットを自分で仕分けるヘルプデスク",
         body: "銀行のITヘルプデスク向けチケット優先度付け・振り分けシステム。プロンプトインジェクションを検知し、NRICやカード番号を伏せ字にしてから Gemini にカテゴリと深刻度を判定させ、P1〜P5で採点して Cyber・HR・Finance・Infra へ振り分けます。",
@@ -400,17 +446,11 @@ const ja: Dict = {
         repo: "https://github.com/JCSE03/INF1103-Project-P9-G1",
       },
     ],
-    htprs: {
-      ticket: "VPNが10分ごとに切れる",
-      ticketBody: "経理フロア全体で発生。必要ならNRICは ▇▇▇▇▇▇▇▇▇ です。",
-      steps: ["検査", "マスク", "Gemini", "採点"],
-      fields: [
-        { k: "カテゴリ", v: "ネットワーク" },
-        { k: "影響", v: "24名" },
-        { k: "信頼度", v: "91%" },
-      ],
-      route: "Infra へ振り分け",
+    rider: {
+      home: "Rider Copilot のホーム画面:配達先の建物を検索し、ライダーにとっての使いやすさのスコアを確認",
+      building: "Rider Copilot の The Coralis のページ:スコア92、注意点、再生できる案内",
     },
+    htprs: "HTPRS の分析画面:チケット19件、緊急8件、AI平均信頼度87%、AI要約ボタン、目標時間を超えそうなチケットの一覧",
   },
   skills: {
     eyebrow: "skills",

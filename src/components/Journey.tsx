@@ -85,7 +85,8 @@ export default function Journey() {
                 <div className="flex items-center gap-4">
                   {e.logo ? (
                     <span className="icon-tile grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl p-1.5">
-                      <img src={e.logo} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
+                      {/* multiply lets a logo on a white square sit on the tile like a transparent one */}
+                      <img src={e.logo} alt="" className="max-h-full max-w-full object-contain mix-blend-multiply" loading="lazy" />
                     </span>
                   ) : (
                     <span className="icon-tile grid size-12 shrink-0 place-items-center rounded-xl font-display text-[14px] font-semibold text-void">
@@ -108,8 +109,19 @@ export default function Journey() {
               </div>
 
               {e.photo && (
-                <div className="frame photo-frame aspect-[16/10] rounded-2xl bg-night md:col-start-2 md:ml-10 lg:col-start-3 lg:ml-0">
-                  <img src={e.photo} alt={e.photoAlt} loading="lazy" className="h-full w-full rounded-2xl object-cover" />
+                <div className="frame photo-frame relative aspect-[16/10] rounded-2xl bg-night md:col-start-2 md:ml-10 lg:col-start-3 lg:ml-0">
+                  <img
+                    src={e.photo}
+                    alt={e.photoAlt}
+                    loading="lazy"
+                    className="h-full w-full rounded-2xl object-cover"
+                    style={e.photoPos ? { objectPosition: e.photoPos } : undefined}
+                  />
+                  {e.photoTag && (
+                    <span className="absolute bottom-3 left-3 rounded-md bg-[rgb(9_8_14/0.72)] px-2 py-1 font-mono text-[12px] text-ink">
+                      {e.photoTag}
+                    </span>
+                  )}
                 </div>
               )}
             </li>

@@ -37,7 +37,7 @@ function VideoFrame({ id, title, label }: { id: string; title: string; label: st
             className="h-full w-full rounded-[20px] object-cover"
           />
           <span aria-hidden="true" className="absolute inset-0 rounded-[20px] bg-[rgb(9_8_14/0.28)]" />
-          <span className="absolute top-1/2 left-1/2 flex min-h-12 -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-xl bg-ink py-2 pr-5 pl-2 text-[15px] font-medium text-void transition-[background-color,transform] duration-150 group-hover:bg-white group-active:scale-[0.97]">
+          <span className="absolute top-1/2 left-1/2 flex min-h-12 -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-xl whitespace-nowrap bg-ink py-2 pr-5 pl-2 text-[15px] font-medium text-void transition-[background-color,transform] duration-150 group-hover:bg-white group-active:scale-[0.97]">
             <span className="grid size-8 place-items-center rounded-lg bg-void text-ink">
               <PlayIcon className="size-4 translate-x-px" />
             </span>
@@ -50,77 +50,43 @@ function VideoFrame({ id, title, label }: { id: string; title: string; label: st
   );
 }
 
-/** A still frame of HTPRS: one ticket, the four checks it passed, and where it was routed. */
-function TicketMock() {
+/** Two real screens of the live Rider Copilot app, set in phone frames; the pair opens the app. */
+function PhoneShots({ href, label }: { href: string; label: string }) {
   const { t } = useLang();
-  const h = t.projects.htprs;
-  return (
-    <div
-      className={`frame relative overflow-hidden rounded-[20px] bg-night ${FRAME_SHADOW}`}
-      role="img"
-      aria-label={`HTPRS: ${h.ticket} → P2 → ${h.route}`}
-    >
-      <div className="flex items-center gap-2 border-b border-line px-5 py-3">
-        <span className="size-2.5 rounded-full bg-line-strong" />
-        <span className="size-2.5 rounded-full bg-line-strong" />
-        <span className="size-2.5 rounded-full bg-line-strong" />
-        <span className="ml-3 font-mono text-[12px] text-faint">localhost:5000/helpdesk</span>
+  const r = t.projects.rider;
+  const phone = (src: string, alt: string, extra = "") => (
+    <div className={`rounded-[34px] border border-line-strong bg-panel p-[6px] ${FRAME_SHADOW} ${extra}`}>
+      <div className="photo-frame overflow-hidden rounded-[28px] bg-void">
+        <img src={src} alt={alt} width={390} height={844} loading="lazy" className="block h-auto w-full" />
       </div>
+    </div>
+  );
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${label}: Rider Copilot`}
+      className="group grid grid-cols-2 items-start gap-5 px-2 sm:gap-8 sm:px-8"
+    >
+      {phone("/projects/rc-home.png", r.home)}
+      {phone("/projects/rc-coralis.png", r.building, "mt-12 sm:mt-16")}
+    </a>
+  );
+}
 
-      <div className="grid gap-4 p-5 sm:p-6">
-        <div className="rounded-xl border border-line bg-void p-4">
-          <div className="flex items-center justify-between gap-3 font-mono text-[12px] text-faint">
-            <span className="tabular-nums">#1042 · Finance</span>
-            <span>New</span>
-          </div>
-          <p className="mt-2 text-[15px] font-medium text-ink">{h.ticket}</p>
-          <p className="mt-1 text-[14px] text-mute">{h.ticketBody}</p>
-        </div>
-
-        <ol className="grid grid-cols-4 gap-2">
-          {h.steps.map((s, i) => {
-            const last = i === h.steps.length - 1;
-            return (
-              <li key={s} className="flex items-center gap-2 rounded-lg border border-line bg-void px-2.5 py-2">
-                <span
-                  aria-hidden="true"
-                  className={`grid size-4 shrink-0 place-items-center rounded-full text-[10px] ${last ? "bg-plum text-void" : "bg-panel text-mute"}`}
-                >
-                  ✓
-                </span>
-                <span className="truncate text-[12px] text-mute">{s}</span>
-              </li>
-            );
-          })}
-        </ol>
-
-        <div className="grid grid-cols-[auto_1fr] items-stretch gap-3">
-          <div className="grid w-20 place-items-center rounded-xl border border-line bg-void">
-            <div className="text-center">
-              <div className="font-display text-[28px] leading-none font-medium text-plum tabular-nums">P2</div>
-              <div className="mt-1 text-[11px] text-faint">Priority</div>
-            </div>
-          </div>
-          <dl className="grid grid-cols-3 overflow-hidden rounded-xl border border-line bg-void">
-            {h.fields.map((f, i) => (
-              <div key={f.k} className={`px-3 py-2.5 ${i > 0 ? "border-l border-line" : ""}`}>
-                <dt className="text-[11px] text-faint">{f.k}</dt>
-                <dd className="mt-1 text-[14px] text-ink tabular-nums">{f.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-panel px-4 py-3">
-          <span className="text-[14px] text-ink">{h.route}</span>
-          <span className="flex gap-1 font-mono text-[11px]">
-            {["Cyber", "HR", "Finance", "Infra"].map((d) => (
-              <span key={d} className={`rounded-md px-2 py-1 ${d === "Infra" ? "bg-ink text-void" : "text-faint"}`}>
-                {d}
-              </span>
-            ))}
-          </span>
-        </div>
+/** The real HTPRS analytics page, captured from the app running locally, in a plain browser frame. */
+function BrowserShot({ src, alt, url }: { src: string; alt: string; url: string }) {
+  return (
+    <div className={`frame overflow-hidden rounded-[20px] bg-night ${FRAME_SHADOW}`}>
+      <div aria-hidden="true" className="flex items-center gap-2 border-b border-line px-4 py-3">
+        <span className="size-2.5 rounded-full bg-line-strong" />
+        <span className="size-2.5 rounded-full bg-line-strong" />
+        <span className="size-2.5 rounded-full bg-line-strong" />
+        <span className="ml-3 truncate font-mono text-[12px] text-faint">{url}</span>
+      </div>
+      <div className="photo-frame bg-white">
+        <img src={src} alt={alt} width={1100} height={720} loading="lazy" className="block h-auto w-full" />
       </div>
     </div>
   );
@@ -140,18 +106,14 @@ export default function Projects() {
         <p className="sub-section mt-4">{p.titleMute}</p>
 
         <div className="mt-16 space-y-24 lg:space-y-32">
-          {p.items.map((item, idx) => (
+          {p.items.map((item) => (
             <article key={item.id} aria-labelledby={`${item.id}-title`} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <div className={idx % 2 === 1 ? "lg:order-2" : ""}>
-                {item.video ? <VideoFrame id={item.video} title={item.name} label={p.watch} /> : <TicketMock />}
-              </div>
-
               <div>
-                <p className="font-mono text-[13px] text-faint">{item.code} · SIT</p>
+                <p className="font-mono text-[13px] text-faint">{item.code}</p>
                 <h3 id={`${item.id}-title`} className="mt-4 font-display text-[clamp(32px,3.6vw,48px)] leading-none font-medium tracking-[-0.02em]">
                   {item.name}
                 </h3>
-                <p className="mt-3 text-[20px] leading-7 text-ink">{item.tagline}</p>
+                <p className="mt-3 text-[20px] leading-7 text-ink [text-wrap:balance]">{item.tagline}</p>
                 <p className="mt-4 max-w-[56ch] text-[16px] leading-7 text-mute">{item.body}</p>
 
                 <ul className="mt-6 grid gap-x-6 gap-y-2 sm:grid-cols-2">
@@ -170,12 +132,30 @@ export default function Projects() {
                     </li>
                   ))}
                 </ul>
+              </div>
 
-                <a href={item.repo} target="_blank" rel="noreferrer" className="btn btn-ghost mt-8 max-sm:w-full">
-                  <GitHubIcon className="size-[18px]" />
-                  {p.repo}
-                  <ArrowIcon className="size-4 text-faint" />
-                </a>
+              <div>
+                {item.live ? (
+                  <PhoneShots href={item.live} label={p.live} />
+                ) : item.video ? (
+                  <VideoFrame id={item.video} title={item.name} label={p.watch} />
+                ) : (
+                  <BrowserShot src="/projects/htprs-analytics.webp" alt={p.htprs} url="localhost:5000/analytics" />
+                )}
+
+                <div className={`mt-8 flex flex-wrap gap-3 max-sm:flex-col ${item.live ? "sm:px-8" : ""}`}>
+                  {item.live && (
+                    <a href={item.live} target="_blank" rel="noreferrer" className="btn btn-primary max-sm:w-full">
+                      {p.live}
+                      <ArrowIcon className="size-4" />
+                    </a>
+                  )}
+                  <a href={item.repo} target="_blank" rel="noreferrer" className="btn btn-ghost max-sm:w-full">
+                    <GitHubIcon className="size-[18px]" />
+                    {p.repo}
+                    <ArrowIcon className="size-4 text-faint" />
+                  </a>
+                </div>
               </div>
             </article>
           ))}

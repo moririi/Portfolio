@@ -458,7 +458,7 @@ export default function Intro() {
         {t.intro.skip}
       </button>
       <p className="absolute bottom-6 left-[clamp(20px,4vw,56px)] flex min-h-11 items-center text-[14px] text-[#09080e]/60">
-        Morikage Shinji · <span lang="ja" className="ml-2 normal-case">森蔭 新二</span>
+        Morikage Shinji · <span lang="ja" className="ml-2 normal-case">森蔭新二</span>
       </p>
     </div>
   );

@@ -61,7 +61,7 @@ export default function Hero() {
   );
 
   // English: two lines, MORIKAGE spanning the width and SHINJI set right. Japanese: one wide line.
-  const bigName = lang === "ja" ? [t.hero.nameJa.join(" ")] : t.hero.name;
+  const bigName = lang === "ja" ? [t.hero.nameJa.join("")] : t.hero.name;
   const nameRef = useRef<HTMLHeadingElement>(null);
   useFitName(nameRef, bigName.join(" "), lang === "ja" ? 300 : 280, lang === "ja" ? 0.34 : 0.27);
 
@@ -143,7 +143,7 @@ export default function Hero() {
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 right-[18px] hidden -translate-y-1/2 font-jp text-[13px] tracking-[1em] text-white/40 [writing-mode:vertical-rl] min-[1480px]:block"
         >
-          森蔭 新二
+          森蔭新二
         </span>
       )}
     </section>

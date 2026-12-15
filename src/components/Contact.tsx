@@ -1,6 +1,7 @@
+import { useRef } from "react";
 import { useLang } from "../i18n/LangProvider";
 import { GITHUB_URL } from "../i18n/content";
-import { scrollToId } from "../lib/smooth";
+import { gsap, scrollToId, useGSAP } from "../lib/smooth";
 import { ArrowIcon, GitHubIcon } from "./icons";
 
 export default function Contact() {
@@ -50,11 +51,36 @@ export default function Contact() {
 export function Footer() {
   const { t } = useLang();
   const c = t.contact;
+  const root = useRef<HTMLElement>(null);
+
+  // the wordmark rises out of the page's bottom edge as the footer scrolls in, letter by letter
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          "[data-mk]",
+          { yPercent: 110, scaleY: 1.8 },
+          {
+            yPercent: 0,
+            scaleY: 1,
+            ease: "none",
+            stagger: 0.08,
+            transformOrigin: "50% 100%",
+            scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: 0.5 },
+          },
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
   return (
-    <footer className="relative overflow-hidden border-t border-line pt-8">
+    <footer ref={root} className="relative overflow-hidden border-t border-line pt-8">
       <div className="wrap flex flex-col gap-4 text-[14px] text-faint sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © 2026 Morikage Shinji · <span lang="ja">森蔭 新二</span>
+          © 2026 Morikage Shinji · <span lang="ja">森蔭新二</span>
           <span className="block sm:ml-3 sm:inline sm:border-l sm:border-line sm:pl-3">{c.built}</span>
         </p>
         <a
@@ -70,9 +96,13 @@ export function Footer() {
       </div>
       <p
         aria-hidden="true"
-        className="mt-8 text-center font-display text-[clamp(56px,16.5vw,260px)] leading-[0.8] font-semibold tracking-[-0.03em] text-[rgb(238_236_244/0.06)] select-none"
+        className="mt-8 text-center font-display text-[clamp(56px,16.5vw,260px)] leading-[0.8] font-semibold tracking-[-0.03em] whitespace-nowrap text-[rgb(238_236_244/0.07)] select-none"
       >
-        MORIKAGE
+        {Array.from("MORIKAGE").map((ch, i) => (
+          <span key={i} data-mk className="inline-block">
+            {ch}
+          </span>
+        ))}
       </p>
     </footer>
   );
