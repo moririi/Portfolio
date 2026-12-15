@@ -20,7 +20,7 @@ type Entry = {
 
 type Project = {
   id: string;
-  /** mono meta line: course code or event, and context */
+  /** mono meta line under the name: course code or event, and context */
   code: string;
   name: string;
   tagline: string;
@@ -37,7 +37,6 @@ export type Dict = {
   langLabel: string;
   intro: { label: string; hint: string; enter: string; skip: string };
   hero: {
-    eyebrow: string;
     name: string[];
     nameJa: string[];
     lead: string;
@@ -47,7 +46,6 @@ export type Dict = {
     scroll: string;
   };
   about: {
-    eyebrow: string;
     title: string;
     titleMute: string;
     body: string[];
@@ -57,34 +55,34 @@ export type Dict = {
     photoAlt: string;
   };
   journey: {
-    eyebrow: string;
     title: string;
     titleMute: string;
     work: string;
     edu: string;
     entries: Entry[];
   };
+  /** the Venn interlude before the projects: three rings and the line in their overlap */
+  orbit: { title: [string, string] };
   projects: {
-    eyebrow: string;
     title: string;
     titleMute: string;
     repo: string;
     live: string;
     watch: string;
+    /** name of the progress bar under the pinned showcase */
+    progress: string;
     items: Project[];
     rider: { home: string; building: string };
     /** alt text for the screenshot of the running HTPRS analytics page */
     htprs: string;
   };
   skills: {
-    eyebrow: string;
     title: string;
     titleMute: string;
     rows: { label: string }[];
     hint: string;
   };
   contact: {
-    eyebrow: string;
     title: string[];
     body: string;
     github: string;
@@ -98,10 +96,9 @@ const en: Dict = {
   langLabel: "Language",
   intro: { label: "Intro", hint: "Press Enter ↵ to begin", enter: "Enter", skip: "Skip intro" },
   hero: {
-    eyebrow: "Software Engineering student · SIT, Singapore",
     name: ["Morikage", "Shinji"],
     nameJa: ["森蔭", "新二"],
-    lead: "I'm Shin. I build things that run on everything from a 48 MHz handheld to a Flask server with an AI in the loop, and I test them like a former QA engineer.",
+    lead: "I'm Shin, a Software Engineering student at SIT in Singapore. I build things that run on everything from a 48 MHz handheld to a Flask server with an AI in the loop, and I test them like a former QA engineer.",
     primary: "See my projects",
     secondary: "GitHub",
     terminal: {
@@ -120,7 +117,6 @@ const en: Dict = {
     scroll: "Scroll",
   },
   about: {
-    eyebrow: "about",
     title: "Hi, I'm Shin",
     titleMute: "Software Engineering student at SIT",
     body: [
@@ -141,7 +137,6 @@ const en: Dict = {
     photoAlt: "Shin holding a camera on a rooftop above Tokyo",
   },
   journey: {
-    eyebrow: "journey",
     title: "The path so far",
     titleMute: "Code, banking QA, a medic's kit, and back to code",
     work: "Work",
@@ -213,13 +208,16 @@ const en: Dict = {
       },
     ],
   },
+  orbit: {
+    title: ["Firmware, servers, screens:", "I build where they overlap"],
+  },
   projects: {
-    eyebrow: "projects",
     title: "Three recent builds",
     titleMute: "A copilot for delivery riders, a pocket FPS and a helpdesk that sorts itself",
     repo: "View the code",
     live: "Try it live",
     watch: "Play the demo",
+    progress: "Projects",
     items: [
       {
         id: "ridercopilot",
@@ -267,14 +265,12 @@ const en: Dict = {
       "HTPRS analytics page: 19 tickets, 8 urgent, 87% average AI confidence, an AI summary button and a table of tickets at risk of missing their target time",
   },
   skills: {
-    eyebrow: "skills",
     title: "Tools I've shipped with",
     titleMute: "Drag to spin it, or hover to slow it down",
     rows: [{ label: "Languages" }, { label: "Web & frameworks" }, { label: "Tools & platforms" }],
     hint: "Drag",
   },
   contact: {
-    eyebrow: "contact",
     title: ["Let's build", "something"],
     body: "Looking for internships and team projects. The fastest way to see what I'm working on, and to reach me, is GitHub.",
     github: "github.com/moririi",
@@ -288,10 +284,9 @@ const ja: Dict = {
   langLabel: "言語",
   intro: { label: "イントロ", hint: "Enter ↵ で開始", enter: "入る", skip: "イントロをスキップ" },
   hero: {
-    eyebrow: "ソフトウェア工学専攻 · シンガポール工科大学",
     name: ["Morikage", "Shinji"],
     nameJa: ["森蔭", "新二"],
-    lead: "シンです。48MHzの携帯ゲーム機から、AIを組み込んだFlaskサーバーまで作っています。元QAエンジニアらしく、テストまでしっかり。",
+    lead: "シンガポール工科大学(SIT)でソフトウェア工学を学ぶシンです。48MHzの携帯ゲーム機から、AIを組み込んだFlaskサーバーまで作っています。元QAエンジニアらしく、テストまでしっかり。",
     primary: "制作物を見る",
     secondary: "GitHub",
     terminal: {
@@ -310,7 +305,6 @@ const ja: Dict = {
     scroll: "スクロール",
   },
   about: {
-    eyebrow: "about",
     title: "シンです",
     titleMute: "SITでソフトウェア工学を学んでいます",
     body: [
@@ -331,7 +325,6 @@ const ja: Dict = {
     photoAlt: "東京の展望台でカメラを持つシン",
   },
   journey: {
-    eyebrow: "journey",
     title: "これまでの道のり",
     titleMute: "コード、銀行のQA、衛生兵、そして再びコードへ",
     work: "職歴",
@@ -400,19 +393,22 @@ const ja: Dict = {
       },
     ],
   },
+  orbit: {
+    title: ["ファームウェア、サーバー、画面。", "その重なりで作っています"],
+  },
   projects: {
-    eyebrow: "projects",
     title: "最近の3つの制作",
     titleMute: "配達ライダーの副操縦士、ポケット対戦FPS、自分で仕分けるヘルプデスク",
     repo: "コードを見る",
     live: "実際に試す",
     watch: "デモを再生",
+    progress: "制作",
     items: [
       {
         id: "ridercopilot",
         code: "HackRift 2026 · チームリーダー",
         name: "Rider Copilot",
-        tagline: "地図は建物まで。Rider Copilot はその先のドアまで",
+        tagline: "地図は建物まで。Rider\u00a0Copilot はその先のドアまで",
         body: "配達ライダーに、到着前に建物のルールを伝えるWebアプリ。どこに停めるか、バイクで入れるか、どのエレベーターロビーを使うか。配達後に話す5秒の音声メモを Gemini がルールに整理し、ライダーが確認して初めて保存されます。",
         points: [
           "音声メモや掲示の写真からルールを作成",
@@ -453,14 +449,12 @@ const ja: Dict = {
     htprs: "HTPRS の分析画面:チケット19件、緊急8件、AI平均信頼度87%、AI要約ボタン、目標時間を超えそうなチケットの一覧",
   },
   skills: {
-    eyebrow: "skills",
     title: "使ってきたツール",
     titleMute: "ドラッグで回せて、ホバーで減速します",
     rows: [{ label: "言語" }, { label: "Web・フレームワーク" }, { label: "ツール・環境" }],
     hint: "ドラッグ",
   },
   contact: {
-    eyebrow: "contact",
     title: ["一緒に", "作りましょう"],
     body: "インターンやチーム制作の機会を探しています。今取り組んでいることは GitHub で見られます。連絡もそちらからどうぞ。",
     github: "github.com/moririi",

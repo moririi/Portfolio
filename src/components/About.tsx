@@ -1,16 +1,7 @@
 import { useRef } from "react";
 import { useLang } from "../i18n/LangProvider";
 import { gsap, useGSAP } from "../lib/smooth";
-
-/** Words for English, word-ish segments for Japanese, with spaces kept as plain text. */
-function tokens(text: string, lang: string): string[] {
-  if (lang === "ja") {
-    const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: object) => { segment(t: string): Iterable<{ segment: string }> } }).Segmenter;
-    if (Seg) return Array.from(new Seg("ja", { granularity: "word" }).segment(text), (s) => s.segment);
-    return Array.from(text);
-  }
-  return text.split(/(\s+)/);
-}
+import { isSpace, tokens } from "../lib/words";
 
 export default function About() {
   const { t, lang } = useLang();
@@ -53,7 +44,7 @@ export default function About() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[20px] bg-[linear-gradient(180deg,rgb(9_8_14/0)_60%,rgb(9_8_14/0.7)_100%)]"
+            className="pointer-events-none absolute inset-0 rounded-[20px] bg-linear-to-b from-void/0 from-60% to-void/70"
           />
           <span
             aria-hidden="true"
@@ -65,17 +56,16 @@ export default function About() {
         </div>
 
         <div className="flex flex-col">
-          <p className="path mb-6">{a.eyebrow}</p>
           <h2 id="about-title" className="h-section">
             {a.title}
           </h2>
           <p className="sub-section mt-4">{a.titleMute}</p>
 
-          <div ref={body} className="mt-8 max-w-[60ch] space-y-4 text-[17px] leading-7 text-ink">
+          <div ref={body} className="mt-8 max-w-[60ch] space-y-4 text-body text-ink">
             {a.body.map((para) => (
               <p key={para}>
                 {tokens(para, lang).map((tok, i) =>
-                  /^\s+$/.test(tok) ? (
+                  isSpace(tok) ? (
                     tok
                   ) : (
                     <span key={i} data-w>
@@ -87,24 +77,24 @@ export default function About() {
             ))}
           </div>
 
-          <dl className="mt-10 grid overflow-hidden rounded-2xl border border-line sm:grid-cols-3">
+          <dl className="mt-12 grid overflow-hidden rounded-2xl border border-line sm:grid-cols-3">
             {a.facts.map((f, i) => (
               <div key={f.k} className={`px-5 py-4 ${i > 0 ? "border-line max-sm:border-t sm:border-l" : ""}`}>
-                <dt className="text-[13px] text-faint">{f.k}</dt>
-                <dd className="mt-1 text-[15px] text-ink">{f.v}</dd>
+                <dt className="text-small text-faint">{f.k}</dt>
+                <dd className="mt-1 text-body text-ink">{f.v}</dd>
               </div>
             ))}
           </dl>
 
-          <h3 className="mt-12 mb-4 text-[15px] font-medium text-mute">{a.offTitle}</h3>
+          <h3 className="mt-12 mb-4 text-small font-medium text-mute">{a.offTitle}</h3>
           <ul className="grid gap-3 sm:grid-cols-3">
             {a.off.map((o) => (
               <li key={o.label} className="rounded-2xl border border-line bg-night p-5">
                 <span aria-hidden="true" lang="ja" className="flex h-12 items-end font-jp text-[40px] leading-none font-bold text-ink">
                   <span className={o.glyph.length > 1 ? "text-[28px]" : ""}>{o.glyph}</span>
                 </span>
-                <p className="mt-4 text-[16px] font-medium text-ink">{o.label}</p>
-                <p className="mt-1 text-[14px] leading-5 text-faint">{o.note}</p>
+                <p className="mt-4 text-body font-medium text-ink">{o.label}</p>
+                <p className="mt-1 text-small text-faint">{o.note}</p>
               </li>
             ))}
           </ul>

@@ -436,28 +436,28 @@ export default function Intro() {
       {/* prompt */}
       <div
         data-ihint
-        className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-4"
+        className="absolute inset-x-0 mx-auto flex w-fit flex-col items-center gap-4"
         style={{ top: `calc(50% + var(--ch, 60vh) / 2 + 28px)` }}
       >
         <button
           type="button"
           autoFocus
           onClick={enter}
-          className="btn min-h-12 bg-[#09080e] px-6 text-[#eeecf4] shadow-[0_8px_24px_rgb(0_0_0/0.18)] hover:bg-[#1f1c28]"
+          className="btn min-h-12 bg-void px-6 text-ink shadow-[0_8px_24px_rgb(0_0_0/0.18)] hover:bg-panel-hi"
         >
           {t.intro.enter} <span aria-hidden="true">↵</span>
         </button>
-        <p className="font-mono text-[13px] text-[#09080e]/60 max-sm:hidden">{t.intro.hint}</p>
+        <p className="font-mono text-small text-void/60 max-sm:hidden">{t.intro.hint}</p>
       </div>
 
       <button
         type="button"
         onClick={skip}
-        className="absolute right-[clamp(20px,4vw,56px)] bottom-6 min-h-11 text-[14px] text-[#09080e]/60 transition-colors duration-150 hover:text-[#09080e]"
+        className="absolute right-[clamp(20px,4vw,56px)] bottom-6 min-h-11 text-small text-void/60 transition-colors duration-150 hover:text-void"
       >
         {t.intro.skip}
       </button>
-      <p className="absolute bottom-6 left-[clamp(20px,4vw,56px)] flex min-h-11 items-center text-[14px] text-[#09080e]/60">
+      <p className="absolute bottom-6 left-[clamp(20px,4vw,56px)] flex min-h-11 items-center text-small text-void/60">
         Morikage Shinji · <span lang="ja" className="ml-2 normal-case">森蔭新二</span>
       </p>
     </div>

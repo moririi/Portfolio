@@ -23,7 +23,7 @@ function LangToggle() {
           aria-pressed={lang === o.v}
           onPointerDown={() => setLang(o.v)}
           onClick={() => setLang(o.v)}
-          className={`min-h-9 rounded-md px-3 text-[13px] transition-colors duration-150 ${
+          className={`min-h-9 rounded-md px-3 text-small transition-colors duration-150 ${
             lang === o.v
               ? "bg-panel text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]"
               : "text-faint hover:text-ink"
@@ -69,7 +69,7 @@ export default function Header() {
     <>
       <a
         href="#main"
-        className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-[10px] bg-ink px-4 py-3 text-sm font-medium text-void focus:translate-y-0"
+        className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-[10px] bg-ink px-4 py-3 text-small font-medium text-void focus:translate-y-0"
       >
         {t.nav.skip}
       </a>
@@ -80,10 +80,10 @@ export default function Header() {
       >
         <div className="wrap flex h-16 items-center justify-between gap-6">
           <a href="#top" onClick={go("top")} className="flex min-h-11 items-center gap-3" aria-label="Morikage Shinji">
-            <span className="grid size-8 place-items-center rounded-lg border border-line-strong font-display text-[13px] font-semibold text-ink">
+            <span className="grid size-8 place-items-center rounded-lg border border-line-strong font-display text-small font-semibold text-ink">
               MS
             </span>
-            <span className="hidden text-[15px] font-medium text-ink sm:inline">{lang === "ja" ? "森蔭新二" : "Morikage Shinji"}</span>
+            <span className="hidden text-small font-medium text-ink sm:inline">{lang === "ja" ? "森蔭新二" : "Morikage Shinji"}</span>
           </a>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -92,7 +92,7 @@ export default function Header() {
                 key={id}
                 href={`#${id}`}
                 onClick={go(id)}
-                className="flex min-h-11 items-center rounded-lg px-3 text-[14px] text-mute transition-colors duration-150 hover:text-ink"
+                className="flex min-h-11 items-center rounded-lg px-3 text-small text-mute transition-colors duration-150 hover:text-ink"
               >
                 {t.nav[id]}
               </a>
@@ -140,7 +140,7 @@ export default function Header() {
               key={id}
               href={`#${id}`}
               onClick={go(id)}
-              className="flex min-h-16 items-center border-b border-line font-display text-[36px] font-medium tracking-[-0.02em]"
+              className="flex min-h-16 items-center border-b border-line font-display text-display font-medium"
             >
               {t.nav[id]}
             </a>

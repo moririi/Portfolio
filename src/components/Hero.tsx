@@ -77,20 +77,17 @@ export default function Hero() {
       {/* legibility veil under the intro line */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(9,8,14,0.92)_0%,rgba(9,8,14,0.5)_32%,rgba(9,8,14,0)_60%)]"
+        className="pointer-events-none absolute inset-0 bg-linear-to-t from-void/92 from-0% via-void/50 via-32% to-void/0 to-60%"
       />
 
       <div className="wrap relative flex flex-1 flex-col justify-end pt-28 pb-12 md:pb-16">
-        <p data-fade className="mb-4 font-mono text-[12px] leading-5 tracking-[0.01em] sm:text-[13px] text-mute md:mb-6">
-          {t.hero.eyebrow}
-        </p>
         <h1
           id="hero-title"
           ref={nameRef}
-          className="font-display leading-[0.84] font-semibold tracking-[-0.02em] [filter:drop-shadow(0_16px_32px_rgb(9_8_14/0.5))]"
+          className="font-display leading-[0.84] font-semibold tracking-[-0.02em] [filter:drop-shadow(0_16px_32px_color-mix(in_srgb,var(--color-void)_50%,transparent))]"
         >
           {lang === "ja" && (
-            <span data-fade className="mb-3 block font-sans text-[15px] font-normal tracking-normal text-mute">
+            <span data-fade className="mb-3 block font-sans text-small font-normal tracking-normal text-mute">
               Morikage Shinji
             </span>
           )}
@@ -115,7 +112,7 @@ export default function Hero() {
         </h1>
 
         <div className="mt-8 flex flex-col gap-8 md:mt-10 md:flex-row md:items-end md:justify-between">
-          <p data-fade className="max-w-[36rem] text-[18px] leading-7 text-mute">
+          <p data-fade className="max-w-[36rem] text-body text-mute">
             {t.hero.lead}
           </p>
           <div data-fade className="flex shrink-0 flex-wrap gap-3 max-sm:flex-col">
@@ -141,7 +138,7 @@ export default function Hero() {
       {lang === "en" && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-[18px] hidden -translate-y-1/2 font-jp text-[13px] tracking-[1em] text-white/40 [writing-mode:vertical-rl] min-[1480px]:block"
+          className="pointer-events-none absolute top-1/2 right-[18px] hidden -translate-y-1/2 font-jp text-small tracking-[1em] text-ink/40 [writing-mode:vertical-rl] min-[1480px]:block"
         >
           森蔭新二
         </span>

@@ -9,7 +9,7 @@ type Panel = { name: string; label?: string; kind: Kind; tone?: Tone };
 
 /**
  * The drum is set like a poster: short names stand full height, long names
- * run up the panel, a few blocks are inverted and one carries the accent.
+ * run up the panel, a few blocks are inverted and two carry the accent.
  */
 const PANELS: Panel[] = [
   { name: "Git", kind: "full" },
@@ -19,7 +19,7 @@ const PANELS: Panel[] = [
   { name: "Python", kind: "vert" },
   { name: "Flask", kind: "half" },
   { name: "Docker", kind: "vert" },
-  { name: "C++", kind: "full" },
+  { name: "C++", kind: "full", tone: "plum" },
   { name: "Tailwind CSS", kind: "vert" },
   { name: "Java", kind: "full" },
   { name: "Next.js", kind: "vert", tone: "inv" },
@@ -39,8 +39,8 @@ const PANELS: Panel[] = [
 
 // letter advance as a share of cap height: tall, narrow poster letters
 const RATIO = 0.4;
-// cap height of Clash Display as a share of its font size
-const CAP = 0.72;
+// cap height of Satoshi as a share of its font size
+const CAP = 0.73;
 const PAD = 10;
 const FOOT = 24;
 const GAP = 6;
@@ -261,7 +261,7 @@ function Drum({ cats }: { cats: string[] }) {
         {[0, 1].map((copy) => PANELS.map((p) => <DrumPanel key={`${copy}-${p.name}`} p={p} cats={cats} />))}
       </ul>
       {/* the drum turns away into shadow at both sides */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#09080e_0%,rgb(9_8_14/0)_22%,rgb(9_8_14/0)_78%,#09080e_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,var(--color-void)_0%,transparent_22%,transparent_78%,var(--color-void)_100%)]" />
     </div>
   );
 }
@@ -275,27 +275,26 @@ export default function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="section relative flex min-h-[100svh] flex-col justify-center overflow-hidden border-t border-line outline-none"
+      className="section relative overflow-hidden outline-none"
     >
       <div className="wrap">
-        <p className="path mb-6">{k.eyebrow}</p>
         <h2 id="skills-title" className="h-section">
           {k.title}
         </h2>
         <p className="sub-section mt-4">{k.titleMute}</p>
       </div>
 
-      <div className="mt-14">
+      <div className="mt-12 lg:mt-16">
         <Drum cats={cats} />
       </div>
 
       <div className="wrap mt-8">
-        <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[14px] text-mute">
+        <ul className="flex flex-wrap gap-x-8 gap-y-2 text-small text-mute">
           {skillRows.map((row, i) => (
             <li key={i} className="flex items-baseline gap-2">
-              <span className="font-mono text-[12px] text-faint tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-faint tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               {cats[i]}
-              <span className="font-mono text-[12px] text-faint tabular-nums">{row.length}</span>
+              <span className="font-mono text-faint tabular-nums">{row.length}</span>
             </li>
           ))}
         </ul>

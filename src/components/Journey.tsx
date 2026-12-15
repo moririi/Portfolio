@@ -38,17 +38,16 @@ export default function Journey() {
   );
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="section relative border-t border-line outline-none">
+    <section id="journey" aria-labelledby="journey-title" className="section relative outline-none">
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
           <div>
-            <p className="path mb-6">{j.eyebrow}</p>
             <h2 id="journey-title" className="h-section">
               {j.title}
             </h2>
             <p className="sub-section mt-4">{j.titleMute}</p>
           </div>
-          <div className="flex gap-6 text-[14px] text-mute lg:justify-end">
+          <div className="flex gap-6 text-small text-mute lg:justify-end">
             <span className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-plum" aria-hidden="true" />
               {j.work}
@@ -60,7 +59,7 @@ export default function Journey() {
           </div>
         </div>
 
-        <ol ref={list} className="relative mt-16">
+        <ol ref={list} className="relative mt-12 lg:mt-16">
           {/* track, filled in as you scroll */}
           <span aria-hidden="true" className="absolute top-2 bottom-2 left-[7px] w-px bg-line md:left-[187px]" />
           <span aria-hidden="true" data-fill className="absolute top-2 bottom-2 left-[7px] w-px origin-top bg-mute md:left-[187px]" />
@@ -79,7 +78,7 @@ export default function Journey() {
                     : "border-ink group-[.is-active]/entry:bg-ink"
                 }`}
               />
-              <p className="font-mono text-[13px] leading-5 text-faint tabular-nums md:text-right">{e.date}</p>
+              <p className="font-mono text-small text-faint tabular-nums md:text-right">{e.date}</p>
 
               <div className="md:pl-10">
                 <div className="flex items-center gap-4">
@@ -89,16 +88,16 @@ export default function Journey() {
                       <img src={e.logo} alt="" className="max-h-full max-w-full object-contain mix-blend-multiply" loading="lazy" />
                     </span>
                   ) : (
-                    <span className="icon-tile grid size-12 shrink-0 place-items-center rounded-xl font-display text-[14px] font-semibold text-void">
+                    <span className="icon-tile grid size-12 shrink-0 place-items-center rounded-xl font-display text-small font-semibold text-void">
                       SIT
                     </span>
                   )}
                   <div>
-                    <h3 className="font-display text-[clamp(22px,2.4vw,28px)] leading-tight font-medium tracking-[-0.01em]">{e.role}</h3>
-                    <p className="mt-0.5 text-[15px] text-mute">{e.org}</p>
+                    <h3 className="font-display text-title font-medium">{e.role}</h3>
+                    <p className="mt-0.5 text-body text-mute">{e.org}</p>
                   </div>
                 </div>
-                <ul className="mt-5 max-w-[58ch] space-y-2 text-[16px] leading-7 text-mute">
+                <ul className="mt-5 max-w-[58ch] space-y-2 text-body text-mute">
                   {e.points.map((p) => (
                     <li key={p} className="relative pl-5">
                       <span aria-hidden="true" className="absolute top-3.5 left-0 h-px w-2 bg-faint" />
@@ -118,7 +117,7 @@ export default function Journey() {
                     style={e.photoPos ? { objectPosition: e.photoPos } : undefined}
                   />
                   {e.photoTag && (
-                    <span className="absolute bottom-3 left-3 rounded-md bg-[rgb(9_8_14/0.72)] px-2 py-1 font-mono text-[12px] text-ink">
+                    <span className="absolute bottom-3 left-3 rounded-md bg-void/72 px-2 py-1 font-mono text-small text-ink">
                       {e.photoTag}
                     </span>
                   )}

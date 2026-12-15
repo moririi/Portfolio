@@ -1,31 +1,66 @@
 @import "tailwindcss";
 
+/* Wide and tall enough for the pinned project showcase, and motion allowed.
+   Keep in step with SHOWCASE in Projects.tsx. */
+@custom-variant showcase (@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference));
+
 /*
- * Direction: a terminal at night and polished steel.
- * Quiet ink neutrals with a faint violet tint, one violet accent used rarely,
- * and chrome kept for one moment only: the hero name over the liquid-metal blob.
+ * Direction: a terminal at night and polished steel, in the brand purple.
+ *
+ * Colour follows 60-30-10, every value derived from the one purple (hue 255):
+ *   60  violet night: the ground of every section (void), the purple at its darkest
+ *   30  lavender-white type and the violet surfaces it sits on (ink, mute, night, panel)
+ *   10  plum, the purple itself: primary actions, progress, the dots, focus and selection
+ * Chrome stays for one moment only: the hero name over the liquid-metal blob.
+ *
+ * Type is one family, Satoshi (Fontshare, variable 300-900), with Geist Mono for dates and meta,
+ * and four sizes for the whole site: display, title, body, small. Only artwork sits
+ * outside them: the hero name, the footer wordmark, the skills drum, the intro terminal
+ * and the decorative Japanese glyphs in About.
  */
 @theme {
-  /* neutral ramp, ink tinted toward violet */
-  --color-void: #09080e; /* page */
-  --color-night: #111017; /* card */
-  --color-panel: #18161f; /* raised: inputs, active segments, tags */
+  /* 60: the ground */
+  --color-void: #100c1d;
+  /* 30: surfaces and type */
+  --color-night: #191429; /* card */
+  --color-panel: #231d35; /* raised: active segments, tags */
+  --color-panel-hi: #2c2541; /* raised, hovered */
   --color-line: rgb(238 236 244 / 0.09); /* hairline */
   --color-line-strong: rgb(238 236 244 / 0.16);
   --color-ink: #eeecf4; /* primary text */
-  --color-mute: #a7a3b5; /* secondary text */
-  --color-faint: #827e92; /* muted meta */
-
-  /* one accent */
+  --color-mute: #aaa3c2; /* secondary text */
+  --color-faint: #8a83a3; /* muted meta */
+  /* 10: the accent */
   --color-plum: #9d7dff;
+  --color-plum-hi: #b49dff;
 
-  --font-display: "Clash Display", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Geist", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Satoshi", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Satoshi", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "Zen Kaku Gothic New", ui-monospace, monospace;
   --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
 
+  /* the four sizes */
+  --text-display: clamp(40px, 5vw, 64px);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: clamp(22px, 2vw, 28px);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.01em;
+  --text-body: 17px;
+  --text-body--line-height: 28px;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+
   /* one easing curve for the whole site */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Japanese glyphs fill the whole em, so the large sizes step down a little and lose the
+   negative tracking meant for Latin letters. Still the same four sizes. */
+html:lang(ja) {
+  --text-display: clamp(32px, 4.2vw, 54px);
+  --text-display--letter-spacing: 0em;
+  --text-title--letter-spacing: 0em;
 }
 
 @layer base {
@@ -52,6 +87,8 @@
   }
   body {
     font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     min-height: 100vh;
     overflow-x: clip;
   }
@@ -61,7 +98,7 @@
   }
   ::selection {
     background: var(--color-plum);
-    color: #09080e;
+    color: var(--color-void);
   }
   :focus-visible {
     outline: 2px solid var(--color-plum);
@@ -91,13 +128,19 @@ html.lenis body {
     padding-inline: clamp(20px, 4vw, 56px);
   }
 
-  /* Section rhythm: 96 on phones, 128 on desktop */
+  /* Section rhythm. Between two sections: 128 on phones, 160 on tablets, 192 on desktop.
+     Inside a section the heading sits 48/64 above its content, so the groups read apart. */
   .section {
-    padding-block: 96px;
+    padding-block: 64px;
   }
   @media (min-width: 768px) {
     .section {
-      padding-block: 128px;
+      padding-block: 80px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 96px;
     }
   }
 
@@ -130,29 +173,18 @@ html.lenis body {
     box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12);
   }
 
-  /* Section label: the terminal path, the site's one signature detail */
-  .path {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--color-faint);
-  }
-  .path::before {
-    content: "~/";
-    color: var(--color-plum);
-  }
-
+  /* Section heading and the grey line under it: display and body, from the four sizes */
   .h-section {
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(40px, 5vw, 64px);
-    line-height: 1.04;
-    letter-spacing: -0.02em;
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--text-display--letter-spacing);
     text-wrap: balance;
   }
   .sub-section {
-    font-size: 18px;
-    line-height: 28px;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     color: var(--color-mute);
     max-width: 36rem;
     text-wrap: pretty;
@@ -168,7 +200,8 @@ html.lenis body {
     padding: 0 20px;
     border-radius: 10px;
     font-weight: 500;
-    font-size: 15px;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
     transition:
       background-color 160ms var(--ease-out-expo),
       border-color 160ms var(--ease-out-expo),
@@ -178,13 +211,14 @@ html.lenis body {
   .btn:active {
     transform: scale(0.97);
   }
+  /* the primary action carries the accent: plum with violet-night text, 6.2:1 */
   .btn-primary {
-    background: var(--color-ink);
-    color: #09080e;
+    background: var(--color-plum);
+    color: var(--color-void);
     box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18);
   }
   .btn-primary:hover {
-    background: #ffffff;
+    background: var(--color-plum-hi);
   }
   .btn-ghost {
     border: 1px solid var(--color-line);
@@ -194,7 +228,7 @@ html.lenis body {
   }
   .btn-ghost:hover {
     border-color: var(--color-line-strong);
-    background: #1f1c28;
+    background: var(--color-panel-hi);
   }
 
   /* Underline that draws on hover */

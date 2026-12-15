@@ -47,4 +47,10 @@ export function scrollToId(id: string) {
   }
 }
 
+/** Scroll to a page offset in pixels, smoothly when Lenis is running. */
+export function scrollToY(y: number) {
+  if (lenis) lenis.scrollTo(y, { duration: 1.2 });
+  else window.scrollTo({ top: y });
+}
+
 export { gsap, ScrollTrigger, useGSAP };

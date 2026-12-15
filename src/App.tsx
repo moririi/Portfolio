@@ -4,6 +4,7 @@ import Intro from "./components/Intro";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Journey from "./components/Journey";
+import Orbit from "./components/Orbit";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Contact, { Footer } from "./components/Contact";
@@ -16,8 +17,13 @@ export default function App() {
   useEffect(() => startSmoothScroll(), []);
 
   // Japanese and English set to different heights; re-measure triggers after a switch.
+  // The pinned sections rebuild on a switch, after the triggers below them, so put every
+  // trigger back in page order first or the ones further down measure without the pin space.
   useEffect(() => {
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const id = requestAnimationFrame(() => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    });
     return () => cancelAnimationFrame(id);
   }, [lang]);
 
@@ -33,6 +39,7 @@ export default function App() {
         <Hero />
         <About />
         <Journey />
+        <Orbit />
         <Projects />
         <Skills />
         <Contact />
