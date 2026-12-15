@@ -10,7 +10,7 @@ function VideoFrame({ id, title, label, poster }: { id: string; title: string; l
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className={`frame photo-frame relative aspect-video overflow-hidden rounded-[20px] bg-night ${FRAME_SHADOW}`}>
+    <div className={`frame photo-frame relative aspect-video overflow-hidden rounded-[20px] bg-coal ${FRAME_SHADOW}`}>
       {playing ? (
         <iframe
           className="absolute inset-0 h-full w-full rounded-[20px]"
@@ -34,13 +34,13 @@ function VideoFrame({ id, title, label, poster }: { id: string; title: string; l
             loading="lazy"
             className="h-full w-full rounded-[20px] object-cover"
           />
-          <span aria-hidden="true" className="absolute inset-0 rounded-[20px] bg-void/28" />
-          <span className="absolute top-1/2 left-1/2 flex min-h-12 -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-xl whitespace-nowrap bg-ink py-2 pr-5 pl-2 text-small font-medium text-void transition-[background-color,transform] duration-150 group-hover:bg-white group-active:scale-[0.97]">
-            <span className="grid size-8 place-items-center rounded-lg bg-void text-ink">
+          <span aria-hidden="true" className="absolute inset-0 rounded-[20px] bg-coal/28" />
+          <span className="absolute top-1/2 left-1/2 flex min-h-12 -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-xl whitespace-nowrap bg-ink py-2 pr-5 pl-2 text-small font-medium text-coal transition-[background-color,transform] duration-150 group-hover:bg-white group-active:scale-[0.97]">
+            <span className="grid size-8 place-items-center rounded-lg bg-coal text-ink">
               <PlayIcon className="size-4 translate-x-px" />
             </span>
             {label}
-            <span className="font-mono text-small text-void/60 tabular-nums">2:59</span>
+            <span className="font-mono text-small text-coal/60 tabular-nums">2:59</span>
           </span>
         </button>
       )}
@@ -53,8 +53,8 @@ function PhoneShots({ href, label }: { href: string; label: string }) {
   const { t } = useLang();
   const r = t.projects.rider;
   const phone = (src: string, alt: string, extra = "") => (
-    <div className={`rounded-[34px] border border-line-strong bg-panel p-[6px] ${FRAME_SHADOW} ${extra}`}>
-      <div className="photo-frame overflow-hidden rounded-[28px] bg-void">
+    <div className={`rounded-[34px] border border-line-strong bg-coal p-[6px] ${FRAME_SHADOW} ${extra}`}>
+      <div className="photo-frame overflow-hidden rounded-[28px] bg-coal">
         <img src={src} alt={alt} width={390} height={844} loading="lazy" className="block h-auto w-full" />
       </div>
     </div>
@@ -76,7 +76,7 @@ function PhoneShots({ href, label }: { href: string; label: string }) {
 /** The real HTPRS analytics page, captured from the app running locally, in a plain browser frame. */
 function BrowserShot({ src, alt, url }: { src: string; alt: string; url: string }) {
   return (
-    <div className={`frame overflow-hidden rounded-[20px] bg-night ${FRAME_SHADOW}`}>
+    <div className={`frame overflow-hidden rounded-[20px] bg-coal ${FRAME_SHADOW}`}>
       <div aria-hidden="true" className="flex items-center gap-2 border-b border-line px-4 py-3">
         <span className="size-2.5 rounded-full bg-line-strong" />
         <span className="size-2.5 rounded-full bg-line-strong" />
@@ -176,7 +176,7 @@ export default function Projects() {
   );
 
   return (
-    <section ref={root} id="projects" aria-labelledby="projects-title" className="section relative outline-none showcase:pb-0">
+    <section ref={root} id="projects" aria-labelledby="projects-title" className="section relative bg-ground outline-none showcase:pb-0">
       <div className="wrap">
         <h2 id="projects-title" className="h-section">
           {p.title}
@@ -224,7 +224,7 @@ export default function Projects() {
 
                     <ul data-part className="mt-6 flex flex-wrap gap-2" aria-label="Stack">
                       {item.stack.map((s) => (
-                        <li key={s} className="rounded-md bg-panel px-2 py-1 font-mono text-small text-mute">
+                        <li key={s} className="rounded-md bg-coal px-2 py-1 font-mono text-small text-mute">
                           {s}
                         </li>
                       ))}
@@ -279,7 +279,7 @@ export default function Projects() {
                     {item.name}
                   </span>
                   <span className="relative block h-[2px] overflow-hidden rounded-full bg-line-strong">
-                    <span data-fill className="absolute inset-0 origin-left scale-x-0 rounded-full bg-plum" />
+                    <span data-fill className="absolute inset-0 origin-left scale-x-0 rounded-full bg-lime" />
                   </span>
                 </button>
               ))}

@@ -4,7 +4,7 @@ import { skillRows, type Skill } from "../i18n/content";
 import { gsap } from "../lib/smooth";
 
 type Kind = "full" | "half" | "vert";
-type Tone = "ink" | "inv" | "plum";
+type Tone = "ink" | "inv" | "lime";
 type Panel = { name: string; label?: string; kind: Kind; tone?: Tone };
 
 /**
@@ -19,11 +19,11 @@ const PANELS: Panel[] = [
   { name: "Python", kind: "vert" },
   { name: "Flask", kind: "half" },
   { name: "Docker", kind: "vert" },
-  { name: "C++", kind: "full", tone: "plum" },
+  { name: "C++", kind: "full", tone: "lime" },
   { name: "Tailwind CSS", kind: "vert" },
   { name: "Java", kind: "full" },
   { name: "Next.js", kind: "vert", tone: "inv" },
-  { name: "Vite", kind: "half", tone: "plum" },
+  { name: "Vite", kind: "half", tone: "lime" },
   { name: "Arduino", kind: "vert" },
   { name: "HTML", kind: "full" },
   { name: "VS Code", kind: "vert" },
@@ -85,9 +85,9 @@ function Word({ p }: { p: Panel }) {
 }
 
 const toneClass: Record<Tone, string> = {
-  ink: "bg-night text-ink",
-  inv: "bg-ink text-void",
-  plum: "bg-plum text-void",
+  ink: "bg-ground-hi text-ink",
+  inv: "bg-ink text-coal",
+  lime: "bg-lime text-coal",
 };
 
 function Icon({ s, size }: { s: Skill; size: number }) {
@@ -99,7 +99,7 @@ function Icon({ s, size }: { s: Skill; size: number }) {
       {s.icon ? (
         <img src={`/icons/${s.icon}.svg`} alt="" draggable={false} style={{ width: size * 0.66, height: size * 0.66 }} />
       ) : (
-        <span className="font-mono text-[9px] font-medium text-void">Tos</span>
+        <span className="font-mono text-[9px] font-medium text-coal">Tos</span>
       )}
     </span>
   );
@@ -110,7 +110,7 @@ function DrumPanel({ p, cats }: { p: Panel; cats: string[] }) {
   if (!hit) return null;
   const { s, cat } = hit;
   const tone = p.tone ?? "ink";
-  const meta = tone === "ink" ? "text-faint" : "text-void/60";
+  const meta = tone === "ink" ? "text-faint" : "text-coal/60";
   return (
     <li
       data-panel
@@ -261,7 +261,7 @@ function Drum({ cats }: { cats: string[] }) {
         {[0, 1].map((copy) => PANELS.map((p) => <DrumPanel key={`${copy}-${p.name}`} p={p} cats={cats} />))}
       </ul>
       {/* the drum turns away into shadow at both sides */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,var(--color-void)_0%,transparent_22%,transparent_78%,var(--color-void)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,var(--color-coal)_0%,transparent_22%,transparent_78%,var(--color-coal)_100%)]" />
     </div>
   );
 }
@@ -275,7 +275,7 @@ export default function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="section relative overflow-hidden outline-none"
+      className="section relative overflow-hidden bg-coal outline-none"
     >
       <div className="wrap">
         <h2 id="skills-title" className="h-section">

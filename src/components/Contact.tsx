@@ -12,7 +12,7 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="section relative outline-none"
+      className="section relative bg-ground outline-none"
     >
       <div className="wrap">
         <h2 id="contact-title" className="h-section">
@@ -30,9 +30,9 @@ export default function Contact() {
             href={GITHUB_URL}
             target="_blank"
             rel="noreferrer"
-            className="card-link group flex items-center gap-4 rounded-2xl border border-line bg-night p-3 pr-5"
+            className="card-link group flex items-center gap-4 rounded-2xl border border-line bg-coal p-3 pr-5"
           >
-            <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-plum text-void transition-colors duration-150 group-hover:bg-plum-hi">
+            <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-lime text-coal transition-colors duration-150 group-hover:bg-lime-hi">
               <GitHubIcon className="size-7" />
             </span>
             <span className="min-w-0 flex-1">
@@ -77,7 +77,7 @@ export function Footer() {
   );
 
   return (
-    <footer ref={root} className="relative overflow-hidden border-t border-line pt-8">
+    <footer ref={root} className="relative overflow-hidden bg-coal pt-8">
       <div className="wrap flex flex-col gap-4 text-small text-faint sm:flex-row sm:items-center sm:justify-between">
         <p>
           © 2026 Morikage Shinji · <span lang="ja">森蔭新二</span>
@@ -96,7 +96,7 @@ export function Footer() {
       </div>
       <p
         aria-hidden="true"
-        className="mt-8 text-center font-display text-[clamp(56px,16.5vw,260px)] leading-[0.8] font-semibold tracking-[-0.03em] whitespace-nowrap text-plum/[0.09] select-none"
+        className="pointer-events-none mt-8 text-center font-display text-[clamp(56px,16.5vw,260px)] leading-[0.8] font-semibold tracking-[-0.03em] whitespace-nowrap text-plum/[0.16] select-none"
       >
         {Array.from("MORIKAGE").map((ch, i) => (
           <span key={i} data-mk className="inline-block">

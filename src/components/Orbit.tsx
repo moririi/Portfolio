@@ -121,7 +121,7 @@ export default function Orbit() {
   );
 
   return (
-    <section ref={root} aria-labelledby="orbit-title" className="relative">
+    <section ref={root} aria-labelledby="orbit-title" className="relative bg-coal">
       <div
         ref={stage}
         className="relative h-svh overflow-hidden [--px:50] [--py:50] [perspective:1000px]"
@@ -142,7 +142,7 @@ export default function Orbit() {
                     {/* the invisible ring makes the group's centre the ring's centre, so the dot turns around it */}
                     <g data-dot>
                       <circle r={R} fill="none" />
-                      <circle cx={R} cy={0} r={4} className="fill-plum" />
+                      <circle cx={R} cy={0} r={4} className="fill-lime" />
                     </g>
                   </g>
                 </g>
@@ -157,7 +157,7 @@ export default function Orbit() {
             key={tile.src}
             data-tile
             aria-hidden="true"
-            className={`pointer-events-none absolute top-[calc(50%+32px)] left-1/2 z-[1] overflow-hidden bg-night opacity-0 shadow-[0_24px_64px_-24px_rgb(0_0_0/0.8)] outline outline-1 outline-[rgb(238_236_244/0.1)] motion-reduce:hidden ${tile.cls}`}
+            className={`pointer-events-none absolute top-[calc(50%+32px)] left-1/2 z-[1] overflow-hidden bg-coal-hi opacity-0 shadow-[0_24px_64px_-24px_rgb(0_0_0/0.8)] outline outline-1 outline-[rgb(238_236_244/0.1)] motion-reduce:hidden ${tile.cls}`}
           >
             <img src={tile.src} alt="" width={tile.w} height={tile.h} loading="lazy" decoding="async" className="block h-auto w-full" />
           </div>
@@ -165,7 +165,7 @@ export default function Orbit() {
 
         <h2
           id="orbit-title"
-          className={`absolute top-[calc(50%+32px)] left-1/2 z-[4] w-[min(92vw,900px)] -translate-x-1/2 -translate-y-1/2 text-center text-display font-medium text-ink [text-shadow:0_0_24px_color-mix(in_srgb,var(--color-void)_90%,transparent),0_0_6px_color-mix(in_srgb,var(--color-void)_70%,transparent)] ${
+          className={`absolute top-[calc(50%+32px)] left-1/2 z-[4] w-[min(92vw,900px)] -translate-x-1/2 -translate-y-1/2 text-center text-display font-medium text-ink [text-shadow:0_0_24px_color-mix(in_srgb,var(--color-coal)_90%,transparent),0_0_6px_color-mix(in_srgb,var(--color-coal)_70%,transparent)] ${
             lang === "ja" ? "font-jp leading-[1.3]" : "font-display"
           }`}
         >

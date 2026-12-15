@@ -38,7 +38,7 @@ export default function Journey() {
   );
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="section relative outline-none">
+    <section id="journey" aria-labelledby="journey-title" className="section relative bg-ground outline-none">
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
           <div>
@@ -72,7 +72,7 @@ export default function Journey() {
             >
               <span
                 aria-hidden="true"
-                className={`absolute top-1.5 left-0.5 size-3 rounded-full border bg-void transition-colors duration-300 md:left-[182px] ${
+                className={`absolute top-1.5 left-0.5 size-3 rounded-full border bg-ground transition-colors duration-300 md:left-[182px] ${
                   e.kind === "work"
                     ? "border-plum group-[.is-active]/entry:bg-plum"
                     : "border-ink group-[.is-active]/entry:bg-ink"
@@ -88,7 +88,7 @@ export default function Journey() {
                       <img src={e.logo} alt="" className="max-h-full max-w-full object-contain mix-blend-multiply" loading="lazy" />
                     </span>
                   ) : (
-                    <span className="icon-tile grid size-12 shrink-0 place-items-center rounded-xl font-display text-small font-semibold text-void">
+                    <span className="icon-tile grid size-12 shrink-0 place-items-center rounded-xl font-display text-small font-semibold text-coal">
                       SIT
                     </span>
                   )}
@@ -108,7 +108,7 @@ export default function Journey() {
               </div>
 
               {e.photo && (
-                <div className="frame photo-frame relative aspect-[16/10] rounded-2xl bg-night md:col-start-2 md:ml-10 lg:col-start-3 lg:ml-0">
+                <div className="frame photo-frame relative aspect-[16/10] rounded-2xl bg-coal md:col-start-2 md:ml-10 lg:col-start-3 lg:ml-0">
                   <img
                     src={e.photo}
                     alt={e.photoAlt}
@@ -116,11 +116,6 @@ export default function Journey() {
                     className="h-full w-full rounded-2xl object-cover"
                     style={e.photoPos ? { objectPosition: e.photoPos } : undefined}
                   />
-                  {e.photoTag && (
-                    <span className="absolute bottom-3 left-3 rounded-md bg-void/72 px-2 py-1 font-mono text-small text-ink">
-                      {e.photoTag}
-                    </span>
-                  )}
                 </div>
               )}
             </li>

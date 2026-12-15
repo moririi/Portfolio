@@ -7,10 +7,14 @@
 /*
  * Direction: a terminal at night and polished steel, in the brand purple.
  *
- * Colour follows 60-30-10, every value derived from the one purple (hue 255):
- *   60  violet night: the ground of every section (void), the purple at its darkest
- *   30  lavender-white type and the violet surfaces it sits on (ink, mute, night, panel)
- *   10  plum, the purple itself: primary actions, progress, the dots, focus and selection
+ * Colour follows 60-30-10 (OKLCH, the purple at hue 292):
+ *   60  purple: the ground of most sections and the surfaces raised from it (ground, surface)
+ *   30  black: the header, cards, chips, secondary buttons, and the Orbit, Skills and footer
+ *       bands (coal). The page behind the hero is black too, so the hero sinks into it as
+ *       About slides over.
+ *   10  lime, purple's complement: primary actions, the current-section marker, progress,
+ *       the Venn dots, two skills panels, focus and selection. Nothing decorative.
+ * Type is lavender-white on both grounds (ink, mute, faint all pass 4.5:1 on each).
  * Chrome stays for one moment only: the hero name over the liquid-metal blob.
  *
  * Type is one family, Satoshi (Fontshare, variable 300-900), with Geist Mono for dates and meta,
@@ -19,20 +23,24 @@
  * and the decorative Japanese glyphs in About.
  */
 @theme {
-  /* 60: the ground */
-  --color-void: #100c1d;
-  /* 30: surfaces and type */
-  --color-night: #191429; /* card */
-  --color-panel: #231d35; /* raised: active segments, tags */
-  --color-panel-hi: #2c2541; /* raised, hovered */
-  --color-line: rgb(238 236 244 / 0.09); /* hairline */
-  --color-line-strong: rgb(238 236 244 / 0.16);
-  --color-ink: #eeecf4; /* primary text */
-  --color-mute: #aaa3c2; /* secondary text */
-  --color-faint: #8a83a3; /* muted meta */
-  /* 10: the accent */
-  --color-plum: #9d7dff;
-  --color-plum-hi: #b49dff;
+  /* 60: purple */
+  --color-ground: #220d4a; /* oklch(0.236 0.104 292) the page */
+  --color-ground-hi: #2b1758; /* a step up: skills panels on the black band */
+  --color-surface: #341f64; /* raised purple */
+  --color-plum: #9d7dff; /* the brand purple at full light: category dots, bullets, wordmark */
+  /* 30: black */
+  --color-coal: #080710; /* oklch(0.136 0.02 289) */
+  --color-coal-hi: #13101f; /* raised black */
+  --color-coal-up: #1e1a2f; /* black, hovered */
+  /* type and hairlines, the same on both grounds */
+  --color-ink: #f3f2fb; /* primary text: 15.4:1 on purple, 18:1 on black */
+  --color-mute: #c4bfe3; /* secondary: 9.7:1 / 11.4:1 */
+  --color-faint: #a59dcd; /* meta: 6.8:1 / 7.9:1 */
+  --color-line: rgb(243 242 251 / 0.1);
+  --color-line-strong: rgb(243 242 251 / 0.18);
+  /* 10: lime */
+  --color-lime: #c9fa4d; /* oklch(0.92 0.2 124), 14:1 on purple, black text on it 16.5:1 */
+  --color-lime-hi: #dfff79;
 
   --font-display: "Satoshi", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Satoshi", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
@@ -64,8 +72,9 @@ html:lang(ja) {
 }
 
 @layer base {
+  /* black behind everything: each section paints its own ground */
   html {
-    background: var(--color-void);
+    background: var(--color-coal);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -97,11 +106,11 @@ html:lang(ja) {
     text-wrap: balance;
   }
   ::selection {
-    background: var(--color-plum);
-    color: var(--color-void);
+    background: var(--color-lime);
+    color: var(--color-coal);
   }
   :focus-visible {
-    outline: 2px solid var(--color-plum);
+    outline: 2px solid var(--color-lime);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -211,24 +220,25 @@ html.lenis body {
   .btn:active {
     transform: scale(0.97);
   }
-  /* the primary action carries the accent: plum with violet-night text, 6.2:1 */
+  /* the primary action carries the accent: lime with black text, 16.5:1 */
   .btn-primary {
-    background: var(--color-plum);
-    color: var(--color-void);
-    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18);
+    background: var(--color-lime);
+    color: var(--color-coal);
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.16);
   }
   .btn-primary:hover {
-    background: var(--color-plum-hi);
+    background: var(--color-lime-hi);
   }
+  /* the secondary action is black, the 30 */
   .btn-ghost {
     border: 1px solid var(--color-line);
-    background: var(--color-panel);
+    background: var(--color-coal);
     color: var(--color-ink);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
   }
   .btn-ghost:hover {
     border-color: var(--color-line-strong);
-    background: var(--color-panel-hi);
+    background: var(--color-coal-up);
   }
 
   /* Underline that draws on hover */
@@ -263,7 +273,7 @@ html.lenis body {
   }
   .card-link:hover {
     border-color: var(--color-line-strong);
-    background-color: var(--color-panel);
+    background-color: var(--color-coal-up);
   }
 }
 
@@ -294,7 +304,7 @@ html.lenis body {
 /* Translucent chrome turns solid for people who ask for less transparency */
 @media (prefers-reduced-transparency: reduce) {
   .material {
-    background-color: var(--color-void) !important;
+    background-color: var(--color-coal) !important;
     backdrop-filter: none !important;
   }
 }

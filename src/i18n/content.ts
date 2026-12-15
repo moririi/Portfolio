@@ -13,8 +13,6 @@ type Entry = {
   photoAlt?: string;
   /** object-position for a photo whose subject is off-centre */
   photoPos?: string;
-  /** a short tag set on the photo */
-  photoTag?: string;
   points: string[];
 };
 
@@ -152,7 +150,6 @@ const en: Dict = {
         photo: "/photos/hackrift-2026.jpg",
         photoAlt: "Team LARPis Lazuli and other teams holding their certificates at HackRift 2026",
         photoPos: "50% 62%",
-        photoTag: "larpedin44",
         points: [
           "Led team LARPis Lazuli at HackRift 2026, where we built Rider Copilot for delivery riders.",
           "Team projects across embedded systems, Python and AI integration, including TinyBoy Arena and HTPRS.",
@@ -340,7 +337,6 @@ const ja: Dict = {
         photo: "/photos/hackrift-2026.jpg",
         photoAlt: "HackRift 2026 で賞状を手にするチーム LARPis Lazuli と他のチーム",
         photoPos: "50% 62%",
-        photoTag: "larpedin44",
         points: [
           "HackRift 2026 でチーム LARPis Lazuli のリーダーとして、配達ライダー向けの Rider Copilot を制作。",
           "組み込み、Python、AI連携のチーム制作。TinyBoy Arena や HTPRS など。",

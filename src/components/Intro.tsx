@@ -443,21 +443,21 @@ export default function Intro() {
           type="button"
           autoFocus
           onClick={enter}
-          className="btn min-h-12 bg-void px-6 text-ink shadow-[0_8px_24px_rgb(0_0_0/0.18)] hover:bg-panel-hi"
+          className="btn min-h-12 bg-coal px-6 text-ink shadow-[0_8px_24px_rgb(0_0_0/0.18)] hover:bg-coal-hi"
         >
           {t.intro.enter} <span aria-hidden="true">↵</span>
         </button>
-        <p className="font-mono text-small text-void/60 max-sm:hidden">{t.intro.hint}</p>
+        <p className="font-mono text-small text-coal/80 max-sm:hidden">{t.intro.hint}</p>
       </div>
 
       <button
         type="button"
         onClick={skip}
-        className="absolute right-[clamp(20px,4vw,56px)] bottom-6 min-h-11 text-small text-void/60 transition-colors duration-150 hover:text-void"
+        className="absolute right-[clamp(20px,4vw,56px)] bottom-6 min-h-11 text-small text-coal/80 transition-colors duration-150 hover:text-coal"
       >
         {t.intro.skip}
       </button>
-      <p className="absolute bottom-6 left-[clamp(20px,4vw,56px)] flex min-h-11 items-center text-small text-void/60">
+      <p className="absolute bottom-6 left-[clamp(20px,4vw,56px)] flex min-h-11 items-center text-small text-coal/80">
         Morikage Shinji · <span lang="ja" className="ml-2 normal-case">森蔭新二</span>
       </p>
     </div>

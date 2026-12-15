@@ -114,9 +114,9 @@ void main(){
   float aa = fwidth(f) * 1.2;
   float inside = smoothstep(1.0 - aa, 1.0 + aa, f);
 
-  // background: the page's violet night (#100c1d) with a violet bloom around the metal
+  // background: the page's purple ground (#220d4a) with a violet bloom around the metal
   float d = length(p - uCenter);
-  vec3 bg = vec3(0.063, 0.047, 0.114);
+  vec3 bg = vec3(0.133, 0.051, 0.290);
   bg += vec3(0.30, 0.13, 0.62) * 0.16 * exp(-d * 2.8 / uScale);
   bg += vec3(0.55, 0.36, 0.96) * 0.12 * smoothstep(0.35, 0.98, f) * (1.0 - inside);
   float vign = smoothstep(1.4, 0.2, length(p * vec2(0.8, 1.0)));
@@ -321,7 +321,7 @@ export default function LiquidMetal({ className = "" }: { className?: string }) 
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(38% 46% at 70% 50%, #ece9f7 0%, #8d86a8 32%, #2b2540 52%, rgba(76,29,149,0.55) 62%, rgba(16,12,29,0) 78%), #100c1d",
+            "radial-gradient(38% 46% at 70% 50%, #ece9f7 0%, #8d86a8 32%, #2b2540 52%, rgba(76,29,149,0.55) 62%, rgba(34,13,74,0) 78%), #220d4a",
         }}
       />
       {!failed && <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />}

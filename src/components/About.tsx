@@ -31,9 +31,14 @@ export default function About() {
   );
 
   return (
-    <section ref={root} id="about" aria-labelledby="about-title" className="section relative outline-none">
+    <section
+      ref={root}
+      id="about"
+      aria-labelledby="about-title"
+      className="section relative z-[1] bg-ground outline-none motion-safe:rounded-t-[20px] motion-safe:shadow-[0_-24px_48px_-8px_rgb(0_0_0/0.45),inset_0_1px_0_rgb(255_255_255/0.08)] md:motion-safe:rounded-t-[28px]"
+    >
       <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="frame photo-frame relative aspect-[4/5] self-start rounded-[20px] bg-night max-lg:order-2 max-lg:max-h-[560px] max-lg:w-full">
+        <div className="frame photo-frame relative aspect-[4/5] self-start rounded-[20px] bg-coal max-lg:order-2 max-lg:max-h-[560px] max-lg:w-full">
           <img
             src="/photos/shin-tokyo.jpg"
             alt={a.photoAlt}
@@ -44,7 +49,7 @@ export default function About() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[20px] bg-linear-to-b from-void/0 from-60% to-void/70"
+            className="pointer-events-none absolute inset-0 rounded-[20px] bg-linear-to-b from-coal/0 from-60% to-coal/70"
           />
           <span
             aria-hidden="true"
@@ -89,7 +94,7 @@ export default function About() {
           <h3 className="mt-12 mb-4 text-small font-medium text-mute">{a.offTitle}</h3>
           <ul className="grid gap-3 sm:grid-cols-3">
             {a.off.map((o) => (
-              <li key={o.label} className="rounded-2xl border border-line bg-night p-5">
+              <li key={o.label} className="rounded-2xl border border-line bg-coal p-5">
                 <span aria-hidden="true" lang="ja" className="flex h-12 items-end font-jp text-[40px] leading-none font-bold text-ink">
                   <span className={o.glyph.length > 1 ? "text-[28px]" : ""}>{o.glyph}</span>
                 </span>
