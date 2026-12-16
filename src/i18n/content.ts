@@ -1,6 +1,7 @@
 export type Lang = "en" | "ja";
 
 export const GITHUB_URL = "https://github.com/moririi";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/morikageshinji/";
 
 type Entry = {
   id: string;
@@ -84,6 +85,7 @@ export type Dict = {
     title: string[];
     body: string;
     github: string;
+    linkedin: string;
     top: string;
     built: string;
   };
@@ -269,8 +271,9 @@ const en: Dict = {
   },
   contact: {
     title: ["Let's build", "something"],
-    body: "Looking for internships and team projects. The fastest way to see what I'm working on, and to reach me, is GitHub.",
+    body: "Looking for internships and team projects. See what I'm working on at GitHub, or message me on LinkedIn.",
     github: "github.com/moririi",
+    linkedin: "in/morikageshinji",
     top: "Back to top",
     built: "Built with React, GSAP and Lenis.",
   },
@@ -452,8 +455,9 @@ const ja: Dict = {
   },
   contact: {
     title: ["一緒に", "作りましょう"],
-    body: "インターンやチーム制作の機会を探しています。今取り組んでいることは GitHub で見られます。連絡もそちらからどうぞ。",
+    body: "インターンやチーム制作の機会を探しています。今取り組んでいることは GitHub で見られます。連絡は LinkedIn からどうぞ。",
     github: "github.com/moririi",
+    linkedin: "in/morikageshinji",
     top: "トップへ戻る",
     built: "React・GSAP・Lenis で制作。",
   },

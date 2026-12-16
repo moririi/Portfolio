@@ -87,7 +87,7 @@ function Word({ p }: { p: Panel }) {
 const toneClass: Record<Tone, string> = {
   ink: "bg-ground-hi text-ink",
   inv: "bg-ink text-coal",
-  lime: "bg-lime text-coal",
+  lime: "bg-lime text-on-lime",
 };
 
 function Icon({ s, size }: { s: Skill; size: number }) {
@@ -99,7 +99,7 @@ function Icon({ s, size }: { s: Skill; size: number }) {
       {s.icon ? (
         <img src={`/icons/${s.icon}.svg`} alt="" draggable={false} style={{ width: size * 0.66, height: size * 0.66 }} />
       ) : (
-        <span className="font-mono text-[9px] font-medium text-coal">Tos</span>
+        <span className="font-mono text-[9px] font-medium">Tos</span>
       )}
     </span>
   );
@@ -110,7 +110,7 @@ function DrumPanel({ p, cats }: { p: Panel; cats: string[] }) {
   if (!hit) return null;
   const { s, cat } = hit;
   const tone = p.tone ?? "ink";
-  const meta = tone === "ink" ? "text-faint" : "text-coal/60";
+  const meta = tone === "ink" ? "text-faint" : tone === "lime" ? "text-on-lime/60" : "text-coal/60";
   return (
     <li
       data-panel

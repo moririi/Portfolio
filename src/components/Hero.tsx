@@ -147,7 +147,7 @@ export default function Hero() {
                 {t.hero.primary}
                 <ArrowIcon className="size-4 rotate-90" />
               </a>
-              <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="btn btn-ghost max-sm:w-full">
+              <a href={GITHUB_URL} target="_blank" rel="noreferrer" lang="en" className="btn btn-ghost max-sm:w-full">
                 <GitHubIcon className="size-4" />
                 {t.hero.secondary}
               </a>

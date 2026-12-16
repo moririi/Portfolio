@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { isIntroDone } from "../lib/intro";
+import { cssColor, type RGB } from "../lib/cssColor";
 
 /**
  * Full-bleed liquid-chrome background: morphing metaballs shaded as polished metal,
@@ -20,6 +21,9 @@ uniform vec2 uMouse;
 uniform float uMouseOn;
 uniform vec2 uCenter;
 uniform float uScale;
+uniform vec3 uBg;   // --color-ground
+uniform vec3 uGlow; // --blob-glow
+uniform vec3 uTint; // --blob-tint
 
 vec3 mod289(vec3 x){return x - floor(x*(1.0/289.0))*289.0;}
 vec4 mod289(vec4 x){return x - floor(x*(1.0/289.0))*289.0;}
@@ -93,7 +97,7 @@ vec3 env(vec3 r){
   vec3 dark = vec3(0.035, 0.03, 0.06);
   vec3 lite = vec3(0.96, 0.95, 1.0);
   vec3 c = mix(dark, lite, bands);
-  c += vec3(0.55, 0.34, 0.98) * pow(max(0.0, -r.y), 1.6) * 0.9;
+  c += uGlow * pow(max(0.0, -r.y), 1.6) * 0.9;
   c += vec3(1.0) * pow(max(0.0, r.y), 8.0) * 0.7;
   return c;
 }
@@ -114,11 +118,11 @@ void main(){
   float aa = fwidth(f) * 1.2;
   float inside = smoothstep(1.0 - aa, 1.0 + aa, f);
 
-  // background: the page's purple ground (#220d4a) with a violet bloom around the metal
+  // background: the page's ground with a bloom of the glow colour around the metal
   float d = length(p - uCenter);
-  vec3 bg = vec3(0.133, 0.051, 0.290);
-  bg += vec3(0.30, 0.13, 0.62) * 0.16 * exp(-d * 2.8 / uScale);
-  bg += vec3(0.55, 0.36, 0.96) * 0.12 * smoothstep(0.35, 0.98, f) * (1.0 - inside);
+  vec3 bg = uBg;
+  bg += uGlow * 0.56 * 0.16 * exp(-d * 2.8 / uScale);
+  bg += uGlow * 0.12 * smoothstep(0.35, 0.98, f) * (1.0 - inside);
   float vign = smoothstep(1.4, 0.2, length(p * vec2(0.8, 1.0)));
   bg *= mix(0.6, 1.0, vign);
 
@@ -135,7 +139,7 @@ void main(){
   float fres = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.2);
   vec3 irid = 0.5 + 0.5*cos(6.2831*(fres*1.3 + vec3(0.0, 0.33, 0.67)) + uTime*0.4);
   col = mix(col, irid * 1.15, fres * 0.6);
-  col *= mix(vec3(1.0), vec3(0.88, 0.84, 1.06), 0.55);
+  col *= mix(vec3(1.0), uTint * 1.06, 0.55);
   // soft specular sheen
   col += pow(max(dot(n, normalize(vec3(-0.4, 0.6, 0.7))), 0.0), 40.0) * 0.6;
 
@@ -199,6 +203,16 @@ export default function LiquidMetal({ className = "" }: { className?: string }) 
       mouseOn: gl.getUniformLocation(prog, "uMouseOn"),
       center: gl.getUniformLocation(prog, "uCenter"),
       scale: gl.getUniformLocation(prog, "uScale"),
+      bg: gl.getUniformLocation(prog, "uBg"),
+      glow: gl.getUniformLocation(prog, "uGlow"),
+      tint: gl.getUniformLocation(prog, "uTint"),
+    };
+
+    // colours come from CSS, so the hero follows the palette tokens
+    const colors: Record<"bg" | "glow" | "tint", RGB> = {
+      bg: cssColor("--color-ground", [0.11, 0.063, 0.125]),
+      glow: cssColor("--blob-glow", [0.784, 0.435, 0.788]),
+      tint: cssColor("--blob-tint", [1, 0.878, 0.957]),
     };
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -260,6 +274,9 @@ export default function LiquidMetal({ className = "" }: { className?: string }) 
       gl.uniform1f(u.mouseOn, mouse.on);
       gl.uniform2f(u.center, center.x, center.y);
       gl.uniform1f(u.scale, scale);
+      gl.uniform3fv(u.bg, colors.bg);
+      gl.uniform3fv(u.glow, colors.glow);
+      gl.uniform3fv(u.tint, colors.tint);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -321,7 +338,7 @@ export default function LiquidMetal({ className = "" }: { className?: string }) 
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(38% 46% at 70% 50%, #ece9f7 0%, #8d86a8 32%, #2b2540 52%, rgba(76,29,149,0.55) 62%, rgba(34,13,74,0) 78%), #220d4a",
+            "radial-gradient(38% 46% at 70% 50%, #ece9f7 0%, #8d86a8 32%, #2b2540 52%, color-mix(in srgb, color-mix(in srgb, var(--blob-glow) 55%, black) 55%, transparent) 62%, transparent 78%), var(--color-ground)",
         }}
       />
       {!failed && <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />}

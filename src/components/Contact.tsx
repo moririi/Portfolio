@@ -1,8 +1,29 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { useLang } from "../i18n/LangProvider";
-import { GITHUB_URL } from "../i18n/content";
+import { GITHUB_URL, LINKEDIN_URL } from "../i18n/content";
 import { gsap, scrollToId, useGSAP } from "../lib/smooth";
-import { ArrowIcon, GitHubIcon } from "./icons";
+import { ArrowIcon, GitHubIcon, LinkedInIcon } from "./icons";
+
+function ContactCard({ href, label, value, icon }: { href: string; label: string; value: string; icon: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      lang="en"
+      className="card-link group flex items-center gap-4 rounded-2xl border border-line bg-coal p-3 pr-5"
+    >
+      <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-lime text-on-lime transition-colors duration-150 group-hover:bg-lime-hi">
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-small text-faint">{label}</span>
+        <span className="mt-0.5 block truncate text-title font-medium text-ink">{value}</span>
+      </span>
+      <ArrowIcon className="size-5 shrink-0 text-faint transition-colors duration-150 group-hover:text-ink" />
+    </a>
+  );
+}
 
 export default function Contact() {
   const { t } = useLang();
@@ -26,21 +47,10 @@ export default function Contact() {
         <div className="mt-12 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,480px)] md:items-end lg:mt-16">
           <p className="max-w-[36rem] text-body text-mute">{c.body}</p>
 
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="card-link group flex items-center gap-4 rounded-2xl border border-line bg-coal p-3 pr-5"
-          >
-            <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-lime text-coal transition-colors duration-150 group-hover:bg-lime-hi">
-              <GitHubIcon className="size-7" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-small text-faint">GitHub</span>
-              <span className="mt-0.5 block truncate text-title font-medium text-ink">{c.github}</span>
-            </span>
-            <ArrowIcon className="size-5 shrink-0 text-faint transition-colors duration-150 group-hover:text-ink" />
-          </a>
+          <div className="flex flex-col gap-3">
+            <ContactCard href={GITHUB_URL} label="GitHub" value={c.github} icon={<GitHubIcon className="size-7" />} />
+            <ContactCard href={LINKEDIN_URL} label="LinkedIn" value={c.linkedin} icon={<LinkedInIcon className="size-6" />} />
+          </div>
         </div>
       </div>
     </section>

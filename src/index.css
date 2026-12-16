@@ -5,16 +5,17 @@
 @custom-variant showcase (@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference));
 
 /*
- * Direction: a terminal at night and polished steel, in the brand purple.
+ * Direction: a terminal at night and polished steel, in rose quartz on plum-black.
  *
- * Colour follows 60-30-10 (OKLCH, the purple at hue 292):
- *   60  purple: the ground of most sections and the surfaces raised from it (ground, surface)
- *   30  black: the header, cards, chips, secondary buttons, and the Orbit, Skills and footer
- *       bands (coal). The page behind the hero is black too, so the hero sinks into it as
+ * Colour follows 60-30-10:
+ *   60  plum-black: the ground of most sections and the surfaces raised from it (ground, surface)
+ *   30  near-black: the header, cards, chips, secondary buttons, and the Orbit, Skills and
+ *       footer bands (coal). The page behind the hero is coal too, so the hero sinks into it as
  *       About slides over.
- *   10  lime, purple's complement: primary actions, the current-section marker, progress,
- *       the Venn dots, two skills panels, focus and selection. Nothing decorative.
- * Type is lavender-white on both grounds (ink, mute, faint all pass 4.5:1 on each).
+ *   10  rose pink: primary actions, the current-section marker, progress, the Venn dots, two
+ *       skills panels, focus and selection. Nothing decorative. The token keeps its role name,
+ *       "lime", from the first palette; read it as "the accent".
+ * Type is rose-white on both grounds (ink, mute, faint all pass 4.5:1 on each).
  * Chrome stays for one moment only: the hero name over the liquid-metal blob.
  *
  * Type is one family, Satoshi (Fontshare, variable 300-900), with Geist Mono for dates and meta,
@@ -23,24 +24,25 @@
  * and the decorative Japanese glyphs in About.
  */
 @theme {
-  /* 60: purple */
-  --color-ground: #220d4a; /* oklch(0.236 0.104 292) the page */
-  --color-ground-hi: #2b1758; /* a step up: skills panels on the black band */
-  --color-surface: #341f64; /* raised purple */
-  --color-plum: #9d7dff; /* the brand purple at full light: category dots, bullets, wordmark */
-  /* 30: black */
-  --color-coal: #080710; /* oklch(0.136 0.02 289) */
-  --color-coal-hi: #13101f; /* raised black */
-  --color-coal-up: #1e1a2f; /* black, hovered */
-  /* type and hairlines, the same on both grounds */
-  --color-ink: #f3f2fb; /* primary text: 15.4:1 on purple, 18:1 on black */
-  --color-mute: #c4bfe3; /* secondary: 9.7:1 / 11.4:1 */
-  --color-faint: #a59dcd; /* meta: 6.8:1 / 7.9:1 */
-  --color-line: rgb(243 242 251 / 0.1);
-  --color-line-strong: rgb(243 242 251 / 0.18);
-  /* 10: lime */
-  --color-lime: #c9fa4d; /* oklch(0.92 0.2 124), 14:1 on purple, black text on it 16.5:1 */
-  --color-lime-hi: #dfff79;
+  /* 60: plum-black */
+  --color-ground: #1c1020; /* the page */
+  --color-ground-hi: #271b2b; /* a step up: skills panels on the coal band */
+  --color-surface: #312434; /* raised ground */
+  --color-plum: #c86fc9; /* orchid: category dots, bullets, wordmark (5.7:1 / 6.2:1) */
+  /* 30: near-black */
+  --color-coal: #0e0811;
+  --color-coal-hi: #17111a; /* raised coal */
+  --color-coal-up: #211a24; /* coal, hovered */
+  /* type and hairlines, the same on both grounds (ground / coal) */
+  --color-ink: #fdf4f9; /* primary text: 17:1 / 18.4:1 */
+  --color-mute: #e6d3df; /* secondary: 12.9:1 / 13.9:1 */
+  --color-faint: #c9a9c0; /* meta: 8.7:1 / 9.3:1 */
+  --color-line: rgb(253 244 249 / 0.1);
+  --color-line-strong: rgb(253 244 249 / 0.18);
+  /* 10: rose pink, the accent */
+  --color-lime: #f79ad3; /* 9.2:1 / 9.9:1; coal text on it 9.9:1 */
+  --color-lime-hi: #fbb1dd;
+  --color-on-lime: #0e0811; /* text set on the accent */
 
   --font-display: "Satoshi", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Satoshi", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
@@ -72,6 +74,25 @@ html:lang(ja) {
 }
 
 @layer base {
+  /* The hero's own colours. LiquidMetal reads the glow and tint (and --color-ground) when it
+     starts. */
+  :root {
+    --blob-glow: #c86fc9; /* the under-light on the metal and the bloom around it */
+    --blob-tint: #ffe0f4; /* multiplied into the reflections, brightest channel at ff */
+    /* the hero name fades top to bottom through the accent, so it never matches the chrome */
+    --name-fill: linear-gradient(180deg, #f7c7db 8%, #f79ad3 50%, #c86fc9 92%);
+    /* The intro: its ground (a vertical gradient, the page's ground lit by the glow), text, the
+       Enter button in the accent, and the card's thin-film band in the accent and the glow
+       (without --intro-film-a and -b the band falls back to a rainbow). */
+    --intro-bg-lo: #0f0912;
+    --intro-bg-hi: #381f3b;
+    --intro-ink: #fdf4f9;
+    --intro-btn: #f79ad3;
+    --intro-btn-ink: #0e0811;
+    --intro-btn-hi: #f9b0dd;
+    --intro-film-a: #f79ad3;
+    --intro-film-b: #c86fc9;
+  }
   /* black behind everything: each section paints its own ground */
   html {
     background: var(--color-coal);
@@ -85,6 +106,12 @@ html:lang(ja) {
     word-break: keep-all;
     word-break: auto-phrase; /* breaks between phrases where supported, keep-all elsewhere */
     overflow-wrap: anywhere;
+  }
+  /* Latin-only runs on the Japanese page (handles, URLs, brand names) are marked lang="en" and
+     keep the site's Latin face. Zen Kaku's Latin reads as a different hand and sits lower, so
+     its descenders get clipped wherever a line truncates. */
+  html:lang(ja) [lang="en"] {
+    font-family: var(--font-sans);
   }
   /* CJK strokes are dense: headings need more weight to separate from body */
   html:lang(ja) :is(h1, h2, h3) {
@@ -107,7 +134,7 @@ html:lang(ja) {
   }
   ::selection {
     background: var(--color-lime);
-    color: var(--color-coal);
+    color: var(--color-on-lime);
   }
   :focus-visible {
     outline: 2px solid var(--color-lime);
@@ -153,19 +180,9 @@ html.lenis body {
     }
   }
 
-  /* Liquid-metal lettering. Used for the hero name only, static. */
+  /* The hero name's fill (--name-fill). Used for the hero name only, static. */
   .chrome-text {
-    background-image: linear-gradient(
-      172deg,
-      #ffffff 0%,
-      #e7e5f2 22%,
-      #8f8aa6 44%,
-      #2f2a40 50%,
-      #c9c3e6 58%,
-      #ffffff 70%,
-      #b7a6f2 86%,
-      #f4f1ff 100%
-    );
+    background-image: var(--name-fill);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -179,6 +196,7 @@ html.lenis body {
   /* Light tile behind app logos, so dark marks like Next.js and GitHub read */
   .icon-tile {
     background: #f1f0f5;
+    color: #0b0910;
     box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.12);
   }
 
@@ -220,10 +238,10 @@ html.lenis body {
   .btn:active {
     transform: scale(0.97);
   }
-  /* the primary action carries the accent: lime with black text, 16.5:1 */
+  /* the primary action carries the accent: rose with coal text, 9.9:1 */
   .btn-primary {
     background: var(--color-lime);
-    color: var(--color-coal);
+    color: var(--color-on-lime);
     box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.16);
   }
   .btn-primary:hover {

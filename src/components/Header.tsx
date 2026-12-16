@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLang } from "../i18n/LangProvider";
-import { GITHUB_URL, type Lang } from "../i18n/content";
+import { GITHUB_URL, LINKEDIN_URL, type Lang } from "../i18n/content";
 import { scrollToId } from "../lib/smooth";
-import { GitHubIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon } from "./icons";
 
 const ids = ["about", "journey", "projects", "skills", "contact"] as const;
 type Id = (typeof ids)[number];
@@ -166,7 +166,7 @@ export default function Header() {
               <span className="grid size-8 place-items-center rounded-lg bg-ink font-display text-small font-semibold text-coal">
                 MS
               </span>
-              <span data-brand-name className="hidden text-small font-medium text-ink sm:inline">
+              <span className="hidden text-small font-medium text-ink sm:inline">
                 {lang === "ja" ? "森蔭新二" : "Morikage Shinji"}
               </span>
             </a>
@@ -203,6 +203,15 @@ export default function Header() {
                 className="hidden size-11 place-items-center rounded-[10px] text-mute transition-colors duration-150 hover:bg-coal-up hover:text-ink md:grid"
               >
                 <GitHubIcon className="size-[18px]" />
+              </a>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="hidden size-11 place-items-center rounded-[10px] text-mute transition-colors duration-150 hover:bg-coal-up hover:text-ink md:grid"
+              >
+                <LinkedInIcon className="size-4" />
               </a>
               <button
                 type="button"
@@ -242,9 +251,14 @@ export default function Header() {
               {active === id && <span aria-hidden="true" className="size-2 rounded-full bg-lime" />}
             </a>
           ))}
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="btn btn-primary mt-8 w-full">
-            <GitHubIcon className="size-[18px]" /> GitHub
-          </a>
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" lang="en" className="btn btn-primary">
+              <GitHubIcon className="size-[18px]" /> GitHub
+            </a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" lang="en" className="btn btn-ghost">
+              <LinkedInIcon className="size-[17px]" /> LinkedIn
+            </a>
+          </div>
         </nav>
       </div>
     </>

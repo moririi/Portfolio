@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "../i18n/LangProvider";
 import { gsap, setScrollLocked } from "../lib/smooth";
 import { markIntroDone } from "../lib/intro";
+import { cssColor, cssHas } from "../lib/cssColor";
 
 /**
  * Opening screen: a liquid-chrome card on a silver ground with a terminal typed across it.
@@ -23,6 +24,12 @@ uniform float uMorph;   // 0 card -> 1 droplet
 uniform float uWobble;  // liquid jiggle impulse
 uniform float uZoom;    // droplet grows to open the page
 uniform vec2 uTilt;     // pointer moves the reflections
+uniform vec3 uBgLo;     // --intro-bg-lo, the ground at the bottom
+uniform vec3 uBgHi;     // --intro-bg-hi, the ground at the top
+uniform vec3 uTint;     // --blob-tint, multiplied into the metal
+uniform vec3 uFilmA;    // --intro-film-a and -b: the thin-film band in two colours,
+uniform vec3 uFilmB;
+uniform float uRainbow; // or a rainbow when they are unset (1)
 
 vec3 mod289(vec3 x){return x - floor(x*(1.0/289.0))*289.0;}
 vec4 mod289(vec4 x){return x - floor(x*(1.0/289.0))*289.0;}
@@ -106,7 +113,9 @@ vec3 env(vec2 q){
   vec3 c = mix(lite, dark, darkMask);
   // thin-film colour where light meets dark
   float edge = pow(1.0 - abs(darkMask * 2.0 - 1.0), 3.0);
-  vec3 film = 0.55 + 0.5 * cos(6.2831 * (darkMask * 1.15 + vec3(0.02, 0.36, 0.7)));
+  vec3 rainbow = 0.55 + 0.5 * cos(6.2831 * (darkMask * 1.15 + vec3(0.02, 0.36, 0.7)));
+  vec3 duo = mix(uFilmA, uFilmB, smoothstep(0.25, 0.75, darkMask)) * 1.1;
+  vec3 film = mix(duo, rainbow, uRainbow);
   c = mix(c, film, edge * 0.9);
   return c;
 }
@@ -123,8 +132,8 @@ void main(){
   float hx = heightOf(dx);
   float hy = heightOf(dy);
 
-  // silver ground with a soft contact shadow
-  vec3 bg = mix(vec3(0.62, 0.61, 0.67), vec3(0.95, 0.945, 0.965), smoothstep(0.0, 1.0, frag.y / uRes.y));
+  // the ground (silver by default) with a soft contact shadow
+  vec3 bg = mix(uBgLo, uBgHi, smoothstep(0.0, 1.0, frag.y / uRes.y));
   float ds = shapeD(p + vec2(0.0, 0.045 * uScale));
   bg *= 1.0 - 0.28 * exp(-max(ds, 0.0) * 16.0 / uScale) * (1.0 - smoothstep(1.0, 3.0, uZoom));
 
@@ -145,7 +154,7 @@ void main(){
   float fres = pow(1.0 - n.z, 3.0);
   col += fres * 0.25;
   col += pow(max(dot(n, normalize(vec3(-0.45, 0.55, 0.7))), 0.0), 60.0) * 0.5;
-  col = mix(col, col * vec3(0.94, 0.9, 1.05), 0.5);
+  col = mix(col, col * mix(vec3(1.0), uTint * 1.05, 0.65), 0.5);
 
   float aa = fwidth(d) * 1.2;
   float inside = 1.0 - smoothstep(-aa, aa, d);
@@ -243,6 +252,14 @@ export default function Intro() {
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const L = (n: string) => gl.getUniformLocation(prog, n);
     const U = { res: L("uRes"), time: L("uTime"), scale: L("uScale"), morph: L("uMorph"), wobble: L("uWobble"), zoom: L("uZoom"), tilt: L("uTilt") };
+
+    // colours come from CSS so the intro follows the palette
+    gl.uniform3fv(L("uBgLo"), cssColor("--intro-bg-lo", [0.059, 0.035, 0.071]));
+    gl.uniform3fv(L("uBgHi"), cssColor("--intro-bg-hi", [0.22, 0.122, 0.231]));
+    gl.uniform3fv(L("uTint"), cssColor("--blob-tint", [1, 0.878, 0.957]));
+    gl.uniform3fv(L("uFilmA"), cssColor("--intro-film-a", [1, 1, 1]));
+    gl.uniform3fv(L("uFilmB"), cssColor("--intro-film-b", [1, 1, 1]));
+    gl.uniform1f(L("uRainbow"), cssHas("--intro-film-a") ? 0 : 1);
 
     let w = 1;
     let h = 1;
@@ -392,7 +409,7 @@ export default function Intro() {
       role="dialog"
       aria-modal="true"
       aria-label={t.intro.label}
-      className="fixed inset-0 z-[200] isolate overflow-hidden bg-[#d9d8e0] text-[#0b0910]"
+      className="fixed inset-0 z-[200] isolate overflow-hidden bg-[var(--intro-bg-hi)] text-[var(--intro-ink)]"
       style={{
         WebkitMaskImage: "radial-gradient(circle at 50% 50%, transparent var(--hole, -2px), #000 calc(var(--hole, -2px) + 1px))",
         maskImage: "radial-gradient(circle at 50% 50%, transparent var(--hole, -2px), #000 calc(var(--hole, -2px) + 1px))",
@@ -443,21 +460,21 @@ export default function Intro() {
           type="button"
           autoFocus
           onClick={enter}
-          className="btn min-h-12 bg-coal px-6 text-ink shadow-[0_8px_24px_rgb(0_0_0/0.18)] hover:bg-coal-hi"
+          className="btn min-h-12 bg-[var(--intro-btn)] px-6 text-[var(--intro-btn-ink)] shadow-[0_8px_24px_rgb(0_0_0/0.18)] hover:bg-[var(--intro-btn-hi)]"
         >
           {t.intro.enter} <span aria-hidden="true">↵</span>
         </button>
-        <p className="font-mono text-small text-coal/80 max-sm:hidden">{t.intro.hint}</p>
+        <p className="font-mono text-small text-[var(--intro-ink)]/80 max-sm:hidden">{t.intro.hint}</p>
       </div>
 
       <button
         type="button"
         onClick={skip}
-        className="absolute right-[clamp(20px,4vw,56px)] bottom-6 min-h-11 text-small text-coal/80 transition-colors duration-150 hover:text-coal"
+        className="absolute right-[clamp(20px,4vw,56px)] bottom-6 min-h-11 text-small text-[var(--intro-ink)]/80 transition-colors duration-150 hover:text-[var(--intro-ink)]"
       >
         {t.intro.skip}
       </button>
-      <p className="absolute bottom-6 left-[clamp(20px,4vw,56px)] flex min-h-11 items-center text-small text-coal/80">
+      <p className="absolute bottom-6 left-[clamp(20px,4vw,56px)] flex min-h-11 items-center text-small text-[var(--intro-ink)]/80">
         Morikage Shinji · <span lang="ja" className="ml-2 normal-case">森蔭新二</span>
       </p>
     </div>

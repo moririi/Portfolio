@@ -88,7 +88,7 @@ export default function Journey() {
                       <img src={e.logo} alt="" className="max-h-full max-w-full object-contain mix-blend-multiply" loading="lazy" />
                     </span>
                   ) : (
-                    <span className="icon-tile grid size-12 shrink-0 place-items-center rounded-xl font-display text-small font-semibold text-coal">
+                    <span className="icon-tile grid size-12 shrink-0 place-items-center rounded-xl font-display text-small font-semibold">
                       SIT
                     </span>
                   )}
