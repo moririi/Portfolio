@@ -34,14 +34,14 @@ type Project = {
 export type Dict = {
   nav: { about: string; journey: string; projects: string; skills: string; contact: string; menu: string; close: string; skip: string };
   langLabel: string;
-  intro: { label: string; hint: string; enter: string; skip: string };
+  intro: { label: string; press: string; key: string; toRun: string; tap: string; run: string; skip: string };
   hero: {
     name: string[];
     nameJa: string[];
     lead: string;
     primary: string;
     secondary: string;
-    terminal: { title: string; comment: string; install: string; proceed: string; lines: [string, string][] };
+    terminal: { title: string; comment: string; lines: [string, string][] };
     scroll: string;
   };
   about: {
@@ -94,7 +94,7 @@ export type Dict = {
 const en: Dict = {
   nav: { about: "About", journey: "Journey", projects: "Projects", skills: "Skills", contact: "Contact", menu: "Open menu", close: "Close menu", skip: "Skip to content" },
   langLabel: "Language",
-  intro: { label: "Intro", hint: "Press Enter ↵ to begin", enter: "Enter", skip: "Skip intro" },
+  intro: { label: "Intro", press: "Press", key: "Enter ↵", toRun: "to run", tap: "Tap Run to start", run: "Run", skip: "Skip intro" },
   hero: {
     name: ["Morikage", "Shinji"],
     nameJa: ["森蔭", "新二"],
@@ -104,8 +104,6 @@ const en: Dict = {
     terminal: {
       title: "shinji@morikage — zsh",
       comment: "# best viewed with curiosity",
-      install: "Need to install the following packages:",
-      proceed: "Ok to proceed? (y)",
       lines: [
         ["Student", "Software Engineering · SIT"],
         ["Shipped", "TinyBoy Arena · HTPRS"],
@@ -282,7 +280,7 @@ const en: Dict = {
 const ja: Dict = {
   nav: { about: "自己紹介", journey: "経歴", projects: "制作", skills: "スキル", contact: "連絡", menu: "メニューを開く", close: "メニューを閉じる", skip: "本文へ移動" },
   langLabel: "言語",
-  intro: { label: "イントロ", hint: "Enter ↵ で開始", enter: "入る", skip: "イントロをスキップ" },
+  intro: { label: "イントロ", press: "", key: "Enter ↵", toRun: "で実行", tap: "「実行」をタップ", run: "実行", skip: "イントロをスキップ" },
   hero: {
     name: ["Morikage", "Shinji"],
     nameJa: ["森蔭", "新二"],
@@ -292,8 +290,6 @@ const ja: Dict = {
     terminal: {
       title: "shinji@morikage — zsh",
       comment: "# 好奇心と一緒にどうぞ",
-      install: "次のパッケージをインストールします:",
-      proceed: "続行しますか? (y)",
       lines: [
         ["在学", "ソフトウェア工学 · SIT"],
         ["制作", "TinyBoy Arena · HTPRS"],

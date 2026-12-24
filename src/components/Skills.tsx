@@ -1,41 +1,10 @@
 import { useEffect, useRef } from "react";
 import { useLang } from "../i18n/LangProvider";
-import { skillRows, type Skill } from "../i18n/content";
-import { gsap } from "../lib/smooth";
-
-type Kind = "full" | "half" | "vert";
-type Tone = "ink" | "inv" | "lime";
-type Panel = { name: string; label?: string; kind: Kind; tone?: Tone };
-
-/**
- * The drum is set like a poster: short names stand full height, long names
- * run up the panel, a few blocks are inverted and two carry the accent.
- */
-const PANELS: Panel[] = [
-  { name: "Git", kind: "full" },
-  { name: "TypeScript", kind: "vert" },
-  { name: "JavaScript", kind: "vert" },
-  { name: "React", kind: "full", tone: "inv" },
-  { name: "Python", kind: "vert" },
-  { name: "Flask", kind: "half" },
-  { name: "Docker", kind: "vert" },
-  { name: "C++", kind: "full", tone: "lime" },
-  { name: "Tailwind CSS", kind: "vert" },
-  { name: "Java", kind: "full" },
-  { name: "Next.js", kind: "vert", tone: "inv" },
-  { name: "Vite", kind: "half", tone: "lime" },
-  { name: "Arduino", kind: "vert" },
-  { name: "HTML", kind: "full" },
-  { name: "VS Code", kind: "vert" },
-  { name: "SQLite", kind: "vert" },
-  { name: "CSS", kind: "full", tone: "inv" },
-  { name: "Node.js", kind: "vert" },
-  { name: "Sass", kind: "half" },
-  { name: "MySQL", kind: "vert" },
-  { name: "GitHub", kind: "vert", tone: "inv" },
-  { name: "Tricentis Tosca", label: "Tosca", kind: "vert" },
-  { name: "Figma", kind: "full" },
-];
+import { skillRows } from "../i18n/content";
+import { gsap, ScrollTrigger } from "../lib/smooth";
+import SkillIcon from "./SkillIcon";
+import { PANELS, toneClass, lookup, type Panel } from "./skillPanels";
+import { SkillsCompareBar, SkillsVariant, useSkillsVariant, SKILL_VARIANTS } from "./SkillsLab"; // TEMPORARY
 
 // letter advance as a share of cap height: tall, narrow poster letters
 const RATIO = 0.4;
@@ -44,9 +13,6 @@ const CAP = 0.73;
 const PAD = 10;
 const FOOT = 24;
 const GAP = 6;
-
-const lookup = new Map<string, { s: Skill; cat: number }>();
-skillRows.forEach((row, cat) => row.forEach((s) => lookup.set(s.name, { s, cat })));
 
 /** Width of the word area as a multiple of its height. */
 function units(p: Panel) {
@@ -84,26 +50,7 @@ function Word({ p }: { p: Panel }) {
   );
 }
 
-const toneClass: Record<Tone, string> = {
-  ink: "bg-ground-hi text-ink",
-  inv: "bg-ink text-coal",
-  lime: "bg-lime text-on-lime",
-};
-
-function Icon({ s, size }: { s: Skill; size: number }) {
-  return (
-    <span
-      className="icon-tile grid shrink-0 place-items-center rounded-[6px]"
-      style={{ width: size, height: size }}
-    >
-      {s.icon ? (
-        <img src={`/icons/${s.icon}.svg`} alt="" draggable={false} style={{ width: size * 0.66, height: size * 0.66 }} />
-      ) : (
-        <span className="font-mono text-[9px] font-medium">Tos</span>
-      )}
-    </span>
-  );
-}
+const Icon = SkillIcon;
 
 function DrumPanel({ p, cats }: { p: Panel; cats: string[] }) {
   const hit = lookup.get(p.name);
@@ -270,6 +217,14 @@ export default function Skills() {
   const { t } = useLang();
   const k = t.skills;
   const cats = k.rows.map((r) => r.label);
+  const [variant, setVariant] = useSkillsVariant(); // TEMPORARY: carousel comparison
+  const desc = SKILL_VARIANTS.find((v) => v.id === variant)?.desc;
+
+  // every variant has its own height; re-measure the triggers once it has laid out
+  useEffect(() => {
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [variant]);
 
   return (
     <section
@@ -281,11 +236,12 @@ export default function Skills() {
         <h2 id="skills-title" className="h-section">
           {k.title}
         </h2>
-        <p className="sub-section mt-4">{k.titleMute}</p>
+        <p className="sub-section mt-4">{variant === "drum" ? k.titleMute : desc}</p>
+        <SkillsCompareBar value={variant} onChange={setVariant} />
       </div>
 
-      <div className="mt-12 lg:mt-16">
-        <Drum cats={cats} />
+      <div className="mt-10 lg:mt-12">
+        {variant === "drum" ? <Drum cats={cats} /> : <SkillsVariant id={variant} cats={cats} />}
       </div>
 
       <div className="wrap mt-8">

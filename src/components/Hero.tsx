@@ -19,10 +19,19 @@ function useFitName(ref: RefObject<HTMLElement | null>, key: string, max: number
       if (!widest || !avail) return;
       const cap = Math.min(max, window.innerHeight * vhShare);
       const size = Math.min(cap, (current * avail * 0.995) / widest);
+      // scrollWidth rounds to whole pixels, so tiny corrections would flip back
+      // and forth forever; half a pixel is below what anyone can see
+      if (Math.abs(size - current) < 0.5) return;
       box.style.setProperty("--name-size", `${size.toFixed(2)}px`);
     };
     fit();
-    const ro = new ResizeObserver(fit);
+    // the box's height follows the font-size set here, so only its width matters
+    let lastW = box.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (box.clientWidth === lastW) return;
+      lastW = box.clientWidth;
+      fit();
+    });
     ro.observe(box);
     window.addEventListener("resize", fit);
     document.fonts?.ready.then(fit);

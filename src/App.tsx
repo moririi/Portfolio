@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import Header from "./components/Header";
 import Wipe from "./components/Wipe";
 import Intro from "./components/Intro";
+import IntroOld from "./components/IntroOld"; // TEMPORARY: before/after comparison
+import IntroCompare, { introVariant } from "./components/IntroCompare"; // TEMPORARY
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Journey from "./components/Journey";
@@ -34,7 +36,8 @@ export default function App() {
 
   return (
     <>
-      <Intro />
+      {introVariant() === "old" ? <IntroOld /> : <Intro />}
+      <IntroCompare />
       <Header />
       <Wipe />
       <main id="main" tabIndex={-1} className="outline-none">

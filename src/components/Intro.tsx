@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "../i18n/LangProvider";
 import { gsap, setScrollLocked } from "../lib/smooth";
 import { markIntroDone } from "../lib/intro";
-import { cssColor, cssHas } from "../lib/cssColor";
+import { cssColor } from "../lib/cssColor";
 
 /**
- * Opening screen: a liquid-chrome card on a silver ground with a terminal typed across it.
- * Enter (key, button or a tap) runs the install, melts the card into a droplet,
- * and the droplet opens into the page.
+ * Opening screen: a card of soft chrome on the page's ground. Broad swells roll slowly through
+ * its surface, shading it from silver-white to navy slate, and one dark pool low on the left
+ * wears a spectral rim. Its outline breathes. A terminal is typed across the top, on the
+ * slate, and a frosted run bar rests along the bottom edge.
+ * Run (Enter, the button or a tap on the card) prints the install, melts the card into a
+ * droplet, and the droplet opens into the page.
  */
 
 const VERT = `#version 300 es
@@ -27,9 +30,6 @@ uniform vec2 uTilt;     // pointer moves the reflections
 uniform vec3 uBgLo;     // --intro-bg-lo, the ground at the bottom
 uniform vec3 uBgHi;     // --intro-bg-hi, the ground at the top
 uniform vec3 uTint;     // --blob-tint, multiplied into the metal
-uniform vec3 uFilmA;    // --intro-film-a and -b: the thin-film band in two colours,
-uniform vec3 uFilmB;
-uniform float uRainbow; // or a rainbow when they are unset (1)
 
 vec3 mod289(vec3 x){return x - floor(x*(1.0/289.0))*289.0;}
 vec4 mod289(vec4 x){return x - floor(x*(1.0/289.0))*289.0;}
@@ -83,41 +83,51 @@ float sdRoundBox(vec2 p, vec2 b, float r){
   return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 
-const float CARD_W = 0.30;
-const float CARD_H = 0.31;
+const float CARD_W = 0.27;
+const float CARD_H = 0.28;
 const float DROP_R = 0.13;
 
 float shapeD(vec2 p){
   float m = uMorph;
   vec2 b = mix(vec2(CARD_W, CARD_H), vec2(DROP_R), m) * uScale;
-  float r = mix(0.075, DROP_R, m) * uScale;
+  float r = mix(0.07, DROP_R, m) * uScale;
   r = min(r, min(b.x, b.y));
   vec2 q = p / uZoom;
-  float amp = (0.004 + 0.022 * uWobble + 0.006 * m) * uScale;
-  q += amp * vec2(snoise(vec3(q*3.0, uTime*0.6)), snoise(vec3(q*3.0 + 9.1, uTime*0.6)));
+  // the outline breathes, like a liquid only just holding its shape
+  float amp = (0.008 + 0.022 * uWobble + 0.004 * m) * uScale;
+  q += amp * vec2(snoise(vec3(q*2.2, uTime*0.35)), snoise(vec3(q*2.2 + 9.1, uTime*0.35)));
   return sdRoundBox(q, b, r) * uZoom;
 }
 
 float heightOf(float d){
-  float w = mix(0.055, DROP_R, uMorph) * uScale * uZoom;
+  float w = mix(0.034, DROP_R, uMorph) * uScale * uZoom;
   float t = clamp(-d / w, 0.0, 1.0);
   return sqrt(1.0 - (1.0 - t)*(1.0 - t)) * w;
 }
 
-vec3 env(vec2 q){
-  q += uTilt * 0.35;
-  float flow = 0.18 * snoise(vec3(q * 1.3, uTime * 0.08));
-  float darkMask = smoothstep(0.0, 0.5, dot(q, normalize(vec2(-0.55, -0.85))) + 0.12 + flow);
-  vec3 lite = mix(vec3(0.98, 0.975, 1.0), vec3(0.70, 0.68, 0.80), smoothstep(-0.7, 0.9, q.x * 0.5 - q.y));
-  vec3 dark = vec3(0.045, 0.035, 0.09);
-  vec3 c = mix(lite, dark, darkMask);
-  // thin-film colour where light meets dark
-  float edge = pow(1.0 - abs(darkMask * 2.0 - 1.0), 3.0);
-  vec3 rainbow = 0.55 + 0.5 * cos(6.2831 * (darkMask * 1.15 + vec3(0.02, 0.36, 0.7)));
-  vec3 duo = mix(uFilmA, uFilmB, smoothstep(0.25, 0.75, darkMask)) * 1.1;
-  vec3 film = mix(duo, rainbow, uRainbow);
-  c = mix(c, film, edge * 0.9);
-  return c;
+// The studio the chrome reflects: soft and wide, white low on the left, falling away to a
+// navy slate overhead and to the right, with a grey wall at the far left. Nothing in it is
+// crisp, so the folds of the surface only ever shade it.
+vec3 studio(vec2 q){
+  float s = dot(q, vec2(0.78, 0.62));
+  float v = mix(0.97, 0.3, smoothstep(-0.7, 0.75, s));
+  v = mix(v, 0.2, smoothstep(-0.05, 0.6, q.y));
+  v = mix(v, 0.62, smoothstep(-0.8, -1.5, q.x));
+  return v * mix(vec3(0.56, 0.58, 0.86), vec3(0.98, 0.98, 1.0), smoothstep(0.2, 0.9, v));
+}
+
+// One crisp thing in the studio: a pool low on the left, drifting. A pale lip falls through
+// periwinkle to a soft slate at its heart, the same cool family as the rest of the studio,
+// and a fine crease runs round its edge. It is read per wavelength, each seeing it a touch
+// larger or smaller, so the crease splits into a spectrum: gold on the outside, then red,
+// then a cool blue against the lip.
+// r: distance from the pool's centre; x: 0 red to 1 blue
+vec3 pool(vec3 base, float r, float x){
+  float pd = r - (0.24 + 0.019 * (x - 0.5) * 2.0);
+  vec3 deep = mix(vec3(0.25, 0.27, 0.42), vec3(0.58, 0.62, 0.84), smoothstep(-0.17, -0.04, pd));
+  deep = mix(deep, vec3(0.88, 0.91, 0.99), smoothstep(-0.055, -0.022, pd));
+  vec3 c = mix(deep, base, smoothstep(-0.005, 0.005, pd));
+  return c * (1.0 - 0.85 * exp(-pow(pd / 0.011, 2.0)));
 }
 
 void main(){
@@ -138,23 +148,41 @@ void main(){
   bg *= 1.0 - 0.28 * exp(-max(ds, 0.0) * 16.0 / uScale) * (1.0 - smoothstep(1.0, 3.0, uZoom));
 
   vec3 n = vec3(-(hx - h) / e, -(hy - h) / e, 1.0);
-  // a gently convex, slowly swirling face
+  // a softly domed face with one or two broad swells rolling slowly through it
   vec2 rel = p / (uScale * uZoom);
-  n.xy += rel * mix(1.1, 0.4, uMorph);
-  n.xy += 0.22 * vec2(snoise(vec3(rel * 1.4, uTime * 0.12)), snoise(vec3(rel * 1.4 + 4.0, uTime * 0.12)));
+  n.xy += rel * mix(1.0, 0.4, uMorph);
+  float tt = uTime * 0.07;
+  vec2 wq = rel * 1.5;
+  vec2 warp = vec2(snoise(vec3(wq * 0.7, tt)), snoise(vec3(wq * 0.7 + 5.2, tt)));
+  // calmer behind the terminal in the top left, so the text keeps to the slate
+  float calm = 1.0 - 0.5 * smoothstep(0.0, 0.14, rel.y) * smoothstep(0.12, -0.08, rel.x) * (1.0 - uMorph);
+  vec2 sw = mix(0.34, 0.25, uMorph) * calm * vec2(snoise(vec3(wq + warp * 0.5, tt * 1.3)), snoise(vec3(wq + warp * 0.5 + 3.7, tt * 1.3)));
+  n.xy += sw;
   n = normalize(n);
+  vec2 q = n.xy * 2.0 * n.z + uTilt * 0.25;
 
-  vec2 rq = n.xy * 2.0 * n.z;
-  vec2 disp = n.xy * 0.05;
-  vec3 col;
-  col.r = env(rq + disp).r;
-  col.g = env(rq).g;
-  col.b = env(rq - disp).b;
+  // the studio once, then the pool at nine wavelengths for its spectral rim. The pool is
+  // held partly to the card, so the swells bend it without carrying it off the lower left.
+  vec3 base = studio(q);
+  vec2 pq = mix(q, rel * 2.0, mix(0.72, 0.0, uMorph));
+  vec2 pc = vec2(-0.24, -0.44) + vec2(0.08 * sin(uTime * 0.11), 0.05 * cos(uTime * 0.083));
+  float pr = length((pq - pc) * vec2(1.05, 0.85));
+  vec3 col = vec3(0.0);
+  vec3 wsum = vec3(0.0);
+  for (int i = 0; i < 9; i++) {
+    float x = float(i) / 8.0;
+    vec3 w = exp(-pow((vec3(x) - vec3(0.12, 0.5, 0.88)) / 0.24, vec3(2.0)));
+    col += pool(base, pr, x) * w;
+    wsum += w;
+  }
+  col /= wsum;
+  // the pool fades as the card melts, so the droplet is plain chrome with no stray ring in it
+  col = mix(col, base, smoothstep(0.15, 0.6, uMorph));
 
   float fres = pow(1.0 - n.z, 3.0);
-  col += fres * 0.25;
-  col += pow(max(dot(n, normalize(vec3(-0.45, 0.55, 0.7))), 0.0), 60.0) * 0.5;
-  col = mix(col, col * mix(vec3(1.0), uTint * 1.05, 0.65), 0.5);
+  col += fres * 0.15;
+  col += pow(max(dot(n, normalize(vec3(-0.45, 0.55, 0.7))), 0.0), 60.0) * 0.2;
+  col = mix(col, col * mix(vec3(1.0), uTint * 1.05, 0.65), 0.08);
 
   float aa = fwidth(d) * 1.2;
   float inside = 1.0 - smoothstep(-aa, aa, d);
@@ -164,8 +192,8 @@ void main(){
   outColor = vec4(outc, 1.0);
 }`;
 
-const CARD_W = 0.3;
-const CARD_H = 0.31;
+const CARD_W = 0.27; // keep in step with the shader
+const CARD_H = 0.28;
 const DROP_R = 0.13;
 const COMMAND = "npx start @shin";
 
@@ -188,7 +216,6 @@ export default function Intro() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const cmd = useRef<HTMLSpanElement>(null);
-  const answer = useRef<HTMLSpanElement>(null);
   const u = useRef({ morph: 0, wobble: 0, zoom: 1, tiltX: 0, tiltY: 0 });
   const stage = useRef<"typing" | "waiting" | "running" | "done">("typing");
   const typeTl = useRef<gsap.core.Timeline | null>(null);
@@ -257,9 +284,6 @@ export default function Intro() {
     gl.uniform3fv(L("uBgLo"), cssColor("--intro-bg-lo", [0.059, 0.035, 0.071]));
     gl.uniform3fv(L("uBgHi"), cssColor("--intro-bg-hi", [0.22, 0.122, 0.231]));
     gl.uniform3fv(L("uTint"), cssColor("--blob-tint", [1, 0.878, 0.957]));
-    gl.uniform3fv(L("uFilmA"), cssColor("--intro-film-a", [1, 1, 1]));
-    gl.uniform3fv(L("uFilmB"), cssColor("--intro-film-b", [1, 1, 1]));
-    gl.uniform1f(L("uRainbow"), cssHas("--intro-film-a") ? 0 : 1);
 
     let w = 1;
     let h = 1;
@@ -315,11 +339,13 @@ export default function Intro() {
       gsap.set([...rows, ...out], { autoAlpha: 0 });
       gsap.set("[data-ihint]", { autoAlpha: 0, y: 8 });
       const typed = { n: 0 };
+      // rows: the dots, the window title, the comment, the prompt
       typeTl.current = gsap
         .timeline({ delay: 0.5, onComplete: () => (stage.current = "waiting") })
         .from(card.current, { autoAlpha: 0, duration: 0.8 })
-        .to(rows[0], { autoAlpha: 1, duration: 0.2 }, "-=0.2")
-        .to(rows[1], { autoAlpha: 1, duration: 0.2 }, "+=0.15")
+        .to(rows.slice(0, 2), { autoAlpha: 1, duration: 0.2, stagger: 0.1 }, "-=0.2")
+        .to(rows[2], { autoAlpha: 1, duration: 0.2 }, "+=0.15")
+        .to(rows[3], { autoAlpha: 1, duration: 0.2 }, "+=0.2")
         .to(typed, {
           n: COMMAND.length,
           duration: COMMAND.length * 0.06,
@@ -328,8 +354,7 @@ export default function Intro() {
             if (cmd.current) cmd.current.textContent = COMMAND.slice(0, Math.round(typed.n));
           },
         })
-        .to(rows.slice(2), { autoAlpha: 1, duration: 0.12, stagger: 0.3 }, "+=0.35")
-        .to("[data-ihint]", { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, "+=0.2");
+        .to("[data-ihint]", { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, "+=0.3");
     }, root);
     return () => ctx.revert();
   }, [show]);
@@ -353,8 +378,7 @@ export default function Intro() {
     const tl = gsap.timeline();
 
     tl.to("[data-ihint]", { autoAlpha: 0, duration: 0.25 }, 0)
-      .add(() => answer.current && (answer.current.textContent = "y"), 0.1)
-      .to(out, { autoAlpha: 1, duration: 0.1, stagger: 0.16 }, 0.3)
+      .to(out, { autoAlpha: 1, duration: 0.1, stagger: 0.16 }, 0.2)
       .to(card.current, { autoAlpha: 0, filter: "blur(6px)", duration: 0.5 }, "+=0.45");
 
     if (glFailed) {
@@ -417,54 +441,52 @@ export default function Intro() {
     >
       {!glFailed && <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />}
 
-      {/* terminal layer, sized to the chrome card */}
+      {/* the card's HTML layer, sized to the metal card: the terminal, then the run bar */}
       <div
         ref={card}
         onClick={enter}
-        className={`absolute top-1/2 left-1/2 h-[var(--ch)] w-[var(--cw)] -translate-x-1/2 -translate-y-1/2 cursor-pointer overflow-hidden rounded-[calc(var(--cw)*0.125)] p-[calc(var(--cw)*0.075)] font-mono text-[calc(var(--cw)*0.033)] leading-[1.9] text-white mix-blend-difference ${
-          glFailed ? "bg-[linear-gradient(160deg,#fafafe,#9c98b0_45%,#16121f_60%,#cfc7f5)] !mix-blend-normal" : ""
-        }`}
+        className="absolute top-1/2 left-1/2 h-[var(--ch)] w-[var(--cw)] -translate-x-1/2 -translate-y-1/2 cursor-pointer"
       >
-        <div data-irow className="mb-[0.6em] flex items-center gap-[0.5em] opacity-80" aria-hidden="true">
-          <span className="size-[0.75em] rounded-full bg-current" />
-          <span className="size-[0.75em] rounded-full bg-current opacity-70" />
-          <span className="size-[0.75em] rounded-full bg-current opacity-40" />
-          <span className="ml-[0.8em] opacity-80">{term.title}</span>
-        </div>
-        <div data-irow className="opacity-75">{term.comment}</div>
-        <div data-irow>
-          ~ $ <span ref={cmd} className="font-medium" />
-          <span className="caret ml-[0.2em]" aria-hidden="true" />
-        </div>
-        <div data-irow className="opacity-75">{term.install}</div>
-        <div data-irow className="pl-[1.2em] opacity-75">@shin/portfolio@2026.12</div>
-        <div data-irow className="opacity-75">
-          {term.proceed} <span ref={answer} className="font-medium opacity-100" />
-        </div>
-        {term.lines.map(([k, val]) => (
-          <div data-iout key={k} className="flex gap-[0.8em]">
-            <span>✓</span>
-            <span className="w-[6.5em] shrink-0 opacity-70">{k}</span>
-            <span className="font-medium">{val}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* prompt */}
-      <div
-        data-ihint
-        className="absolute inset-x-0 mx-auto flex w-fit flex-col items-center gap-4"
-        style={{ top: `calc(50% + var(--ch, 60vh) / 2 + 28px)` }}
-      >
-        <button
-          type="button"
-          autoFocus
-          onClick={enter}
-          className="btn min-h-12 bg-[var(--intro-btn)] px-6 text-[var(--intro-btn-ink)] shadow-[0_8px_24px_rgb(0_0_0/0.18)] hover:bg-[var(--intro-btn-hi)]"
+        <div
+          className={`absolute inset-0 overflow-hidden rounded-[calc(var(--cw)*0.125)] px-[calc(var(--cw)*0.09)] pt-[calc(var(--cw)*0.08)] font-mono text-[length:max(13px,calc(var(--cw)*0.033))] leading-[1.9] font-medium text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.4)] ${
+            glFailed ? "bg-[linear-gradient(170deg,#3a3140_0%,#4b4453_36%,#dcd9e1_62%,#f6f4f8_100%)]" : ""
+          }`}
         >
-          {t.intro.enter} <span aria-hidden="true">↵</span>
-        </button>
-        <p className="font-mono text-small text-[var(--intro-ink)]/80 max-sm:hidden">{t.intro.hint}</p>
+          <div data-irow className="mb-[0.5em] flex gap-[0.5em]" aria-hidden="true">
+            <span className="size-[0.55em] rounded-full bg-white/45" />
+            <span className="size-[0.55em] rounded-full bg-white/45" />
+            <span className="size-[0.55em] rounded-full bg-white/45" />
+          </div>
+          <div data-irow className="text-white/75">{term.title}</div>
+          <div data-irow className="text-white/75">{term.comment}</div>
+          <div data-irow>
+            <span className="text-white/75">~ $</span> <span ref={cmd} className="font-semibold" />
+            <span className="caret ml-[0.15em]" aria-hidden="true" />
+          </div>
+          {term.lines.map(([k, val]) => (
+            <div data-iout key={k} className="flex gap-[0.8em]">
+              <span className="text-white/75">✓</span>
+              <span className="w-[5em] shrink-0 text-white/75 max-sm:hidden">{k}</span>
+              <span className="font-semibold">{val}</span>
+            </div>
+          ))}
+        </div>
+
+        <div
+          data-ihint
+          onClick={(e) => e.stopPropagation()}
+          className="intro-bar absolute inset-x-[calc(var(--cw)*0.06)] bottom-[calc(var(--cw)*0.06)]"
+        >
+          <p className="pointer-coarse:hidden">
+            {t.intro.press}
+            <kbd className="intro-key">{t.intro.key}</kbd>
+            {t.intro.toRun}
+          </p>
+          <p className="hidden pointer-coarse:block">{t.intro.tap}</p>
+          <button type="button" autoFocus onClick={enter} className="intro-run">
+            {t.intro.run} <span aria-hidden="true">↵</span>
+          </button>
+        </div>
       </div>
 
       <button
